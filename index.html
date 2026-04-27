@@ -1,0 +1,1885 @@
+<!DOCTYPE html>
+<!--  STUDIO NAILS v7 — Design Luxe Sombre · Tout configurable via Admin -->
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Luxe Nails Paris — Pose Gel · Nail Art · Manucure · Paris 2ème</title>
+<meta name="description" content="Luxe Nails Paris — Studio onglerie professionnel. Pose gel, nail art créatif, manucure spa à Paris. Réservation en ligne.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+/* ═══════════════════════════════════════════
+   PALETTE LUXE SOMBRE
+═══════════════════════════════════════════ */
+:root{
+  /* Fonds */
+  --bg:        #0f0d0b;   /* Noir chaud profond */
+  --bg-2:      #181410;   /* Cartes sombres */
+  --bg-3:      #211c17;   /* Cartes hover */
+  --bg-lt:     #2a2318;   /* Éléments clairs */
+
+  /* Or */
+  --gold:      #c9a96e;
+  --gold-lt:   #e8c98a;
+  --gold-dk:   #9a7840;
+  --gold-grd:  linear-gradient(135deg,#e8c98a 0%,#c9a96e 50%,#9a7840 100%);
+  --gold-grd2: linear-gradient(135deg,#d4b47a,#a07848);
+
+  /* Rose/Corail */
+  --rose:      #c4826a;
+  --rose-lt:   #e8a090;
+
+  /* Textes */
+  --txt:       #f0e8dc;   /* Texte principal clair */
+  --txt-md:    #b8a898;   /* Texte secondaire */
+  --txt-lt:    #786858;   /* Texte discret */
+
+  /* Bordures & effets */
+  --border:    rgba(201,169,110,.15);
+  --border-lg: rgba(201,169,110,.25);
+  --glow:      0 0 40px rgba(201,169,110,.12);
+  --glow-sm:   0 0 20px rgba(201,169,110,.15);
+  --sh-card:   0 8px 40px rgba(0,0,0,.5);
+  --sh-btn:    0 4px 20px rgba(0,0,0,.4);
+
+  --r-sm:10px; --r-md:16px; --r-lg:24px; --r-xl:32px; --r-pill:50px;
+  --tf:.2s ease; --tm:.35s cubic-bezier(.25,.8,.25,1); --tp:.4s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* ═══════════════════════════════════════════
+   RESET
+═══════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);color:var(--txt);
+  line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+ul{list-style:none}
+
+/* Grain de fond */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+  opacity:.7;
+}
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════════ */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:900;height:62px;
+  background:rgba(15,13,11,.92);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 20px;
+  transition:border-color var(--tm),box-shadow var(--tm);
+}
+#navbar.scrolled{
+  border-bottom-color:var(--border-lg);
+  box-shadow:0 4px 30px rgba(0,0,0,.5);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:600;letter-spacing:.02em;color:var(--txt);
+  flex-shrink:0;
+}
+.nav-logo em{
+  background:var(--gold-grd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;font-style:italic;
+}
+.nav-links-desktop{display:flex;gap:28px}
+.nav-links-desktop a{
+  font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--txt-lt);transition:color var(--tf);
+}
+.nav-links-desktop a:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:8px}
+
+/* Bouton Admin */
+.btn-admin-nav{
+  display:flex;align-items:center;gap:6px;
+  background:transparent;border:1px solid var(--border-lg);
+  border-radius:var(--r-pill);padding:7px 14px;
+  font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--txt-lt);transition:all var(--tf);white-space:nowrap;
+}
+.btn-admin-nav:hover{border-color:var(--gold);color:var(--gold)}
+.btn-admin-nav svg{width:13px;height:13px;fill:currentColor}
+
+/* Bouton Réserver */
+.btn-book-nav{
+  background:var(--gold-grd2);color:#0f0d0b;
+  border:none;border-radius:var(--r-pill);
+  padding:9px 20px;font-size:13px;font-weight:700;letter-spacing:.03em;
+  box-shadow:0 3px 16px rgba(201,169,110,.3);
+  transition:all var(--tf);white-space:nowrap;
+}
+.btn-book-nav:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(201,169,110,.4)}
+
+/* Hamburger */
+.hamburger{display:none;flex-direction:column;justify-content:center;
+  gap:5px;width:36px;height:36px;background:none;border:none;padding:4px}
+.hamburger span{display:block;height:1.5px;border-radius:2px;background:var(--txt);
+  transition:all var(--tf);transform-origin:center}
+.hamburger span:nth-child(1){width:22px}
+.hamburger span:nth-child(2){width:14px}
+.hamburger span:nth-child(3){width:22px}
+.hamburger.open span:nth-child(1){width:22px;transform:rotate(45deg) translate(4px,4px)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){width:22px;transform:rotate(-45deg) translate(4px,-4px)}
+
+/* Menu mobile */
+.mobile-menu{
+  display:none;position:fixed;top:62px;left:0;right:0;z-index:899;
+  background:rgba(15,13,11,.98);border-bottom:1px solid var(--border);
+  backdrop-filter:blur(20px);
+  transform:translateY(-6px);opacity:0;
+  transition:all var(--tf);pointer-events:none;
+}
+.mobile-menu.open{display:block;transform:translateY(0);opacity:1;pointer-events:all}
+.mobile-menu nav a{
+  display:block;padding:15px 24px;
+  font-size:15px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--txt-md);border-bottom:1px solid rgba(201,169,110,.06);
+  transition:color var(--tf),background var(--tf);
+}
+.mobile-menu nav a:hover{color:var(--gold);background:rgba(201,169,110,.04)}
+.mobile-menu-foot{padding:16px 20px 22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-menu-book{
+  width:100%;padding:14px;background:var(--gold-grd2);color:#0f0d0b;
+  border:none;border-radius:var(--r-md);font-size:15px;font-weight:700;
+  box-shadow:0 4px 16px rgba(201,169,110,.3);grid-column:1/-1;
+}
+.btn-menu-admin{
+  width:100%;padding:12px;background:transparent;
+  border:1px solid var(--border-lg);border-radius:var(--r-md);
+  font-size:12px;font-weight:700;color:var(--txt-lt);
+  letter-spacing:.06em;text-transform:uppercase;
+  transition:all var(--tf);
+}
+.btn-menu-admin:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ═══════════════════════════════════════════
+   HERO — PLEIN ÉCRAN DRAMATIQUE
+═══════════════════════════════════════════ */
+#hero{
+  position:relative;
+  height:100svh;min-height:600px;max-height:900px;
+  padding-top:62px;
+  overflow:hidden;
+  display:flex;align-items:flex-end;
+}
+
+/* Image de fond plein hero */
+.hero-bg{
+  position:absolute;inset:0;
+  background:#0f0d0b;
+}
+.hero-bg img{
+  width:100%;height:100%;object-fit:cover;
+  filter:brightness(.45) saturate(1.1);
+  transition:transform 8s ease;
+}
+#hero:hover .hero-bg img{transform:scale(1.03)}
+
+/* Dégradés sur l'image */
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:
+    linear-gradient(to top, var(--bg) 0%, rgba(15,13,11,.6) 35%, transparent 65%),
+    linear-gradient(to right, rgba(15,13,11,.4) 0%, transparent 50%);
+}
+
+/* Ligne déco or */
+.hero-gold-line{
+  position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold) 40%,var(--gold-lt) 50%,var(--gold) 60%,transparent);
+  opacity:.4;
+}
+
+/* Contenu hero */
+.hero-content{
+  position:relative;z-index:10;
+  width:100%;max-width:1140px;margin:0 auto;
+  padding:0 24px 52px;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+}
+
+/* Bloc texte gauche */
+.hero-text{}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid var(--border-lg);border-radius:var(--r-pill);
+  padding:5px 14px;margin-bottom:18px;
+  font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--gold);
+}
+.hero-eyebrow::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--gold);animation:blink 2s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(42px,9vw,88px);
+  font-weight:700;line-height:.95;
+  letter-spacing:-.02em;color:var(--txt);
+  margin-bottom:16px;
+}
+.hero-title em{
+  display:block;
+  background:var(--gold-grd);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;font-style:italic;
+}
+
+.hero-sub{
+  font-size:15px;color:var(--txt-md);
+  max-width:420px;line-height:1.75;margin-bottom:28px;
+}
+
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-hero-main{
+  display:flex;align-items:center;gap:10px;
+  background:var(--gold-grd2);color:#0f0d0b;
+  border:none;border-radius:var(--r-pill);
+  padding:15px 36px;font-size:15px;font-weight:700;
+  box-shadow:0 6px 30px rgba(201,169,110,.35);
+  transition:all var(--tm);
+}
+.btn-hero-main:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,169,110,.45)}
+.btn-hero-ghost{
+  display:flex;align-items:center;gap:8px;
+  background:transparent;border:1px solid var(--border-lg);
+  color:var(--txt);border-radius:var(--r-pill);
+  padding:14px 30px;font-size:15px;font-weight:500;
+  transition:all var(--tf);
+}
+.btn-hero-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+/* Bloc avatar/logo droite */
+.hero-salon-card{
+  flex-shrink:0;
+  background:rgba(24,20,16,.8);
+  border:1px solid var(--border-lg);
+  border-radius:var(--r-xl);
+  padding:20px;
+  backdrop-filter:blur(16px);
+  min-width:180px;text-align:center;
+  box-shadow:var(--glow-sm),var(--sh-card);
+  display:none; /* Caché sur mobile, visible desktop */
+}
+.hero-av{
+  width:80px;height:80px;border-radius:20px;overflow:hidden;
+  border:2px solid var(--border-lg);margin:0 auto 12px;
+  cursor:pointer;position:relative;
+  box-shadow:0 4px 20px rgba(0,0,0,.4);
+}
+.hero-av img{width:100%;height:100%;object-fit:cover}
+.hero-av-edit{
+  position:absolute;inset:0;background:rgba(0,0,0,.55);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity var(--tf);
+  font-size:10px;font-weight:700;color:#fff;letter-spacing:.04em;
+}
+.hero-av:hover .hero-av-edit{opacity:1}
+.hero-av-input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.hero-card-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;font-weight:700;color:var(--txt);margin-bottom:4px;
+}
+.hero-card-tag{font-size:11px;color:var(--txt-lt);letter-spacing:.06em;margin-bottom:14px}
+.btn-card-book{
+  width:100%;padding:10px;background:var(--gold-grd2);color:#0f0d0b;
+  border:none;border-radius:12px;font-size:13px;font-weight:700;
+  box-shadow:0 3px 12px rgba(201,169,110,.3);
+}
+
+/* Indicateurs hero bas (stats) */
+.hero-stats{
+  position:absolute;bottom:52px;right:24px;z-index:10;
+  display:flex;gap:20px;
+}
+.hero-stat{
+  text-align:center;
+  padding:12px 16px;
+  background:rgba(24,20,16,.75);
+  border:1px solid var(--border);
+  border-radius:var(--r-md);
+  backdrop-filter:blur(10px);
+}
+.hero-stat-n{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:700;
+  background:var(--gold-grd);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;
+}
+.hero-stat-lbl{font-size:10px;color:var(--txt-lt);letter-spacing:.06em;margin-top:3px}
+
+/* Scroll indicator */
+.hero-scroll{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.hero-scroll-line{
+  width:1px;height:36px;
+  background:linear-gradient(to bottom,transparent,var(--gold));
+  animation:scrollDown 2s ease infinite;
+}
+@keyframes scrollDown{0%{opacity:0;transform:scaleY(0);transform-origin:top}
+  50%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1);transform-origin:bottom}}
+
+/* ═══════════════════════════════════════════
+   PILLS / TAGS (sous hero mobile)
+═══════════════════════════════════════════ */
+#salon-badges{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  padding:24px 20px 8px;
+}
+.badge{
+  display:flex;align-items:center;gap:7px;
+  background:var(--bg-2);border:1px solid var(--border);
+  border-radius:var(--r-pill);padding:7px 14px;
+  font-size:12px;font-weight:500;color:var(--txt-md);
+  transition:all var(--tf);
+}
+.badge:hover{border-color:var(--border-lg);color:var(--gold)}
+.badge.open{color:var(--gold)}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:#4caf50;animation:blink 2s infinite}
+
+/* ═══════════════════════════════════════════
+   LAYOUT PRINCIPAL
+═══════════════════════════════════════════ */
+.main-grid{
+  max-width:1140px;margin:0 auto;
+  padding:0 20px 100px;
+  display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start;
+}
+
+/* ═══════════════════════════════════════════
+   SECTION HEADING
+═══════════════════════════════════════════ */
+.section-label{
+  display:flex;align-items:center;gap:12px;
+  font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:6px;
+}
+.section-label::before{
+  content:'';width:24px;height:1px;
+  background:linear-gradient(90deg,var(--gold),transparent);
+}
+
+/* ═══════════════════════════════════════════
+   CARTE SOMBRE
+═══════════════════════════════════════════ */
+.card{
+  background:var(--bg-2);
+  border:1px solid var(--border);
+  border-radius:var(--r-xl);margin-bottom:16px;overflow:hidden;
+  transition:border-color var(--tm),box-shadow var(--tm);
+  box-shadow:0 4px 24px rgba(0,0,0,.3);
+}
+.card:hover{border-color:var(--border-lg);box-shadow:var(--glow-sm),var(--sh-card)}
+.card-h{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 22px 0;margin-bottom:14px;
+}
+.card-t{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;color:var(--txt);
+}
+.card-t em{
+  background:var(--gold-grd);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;font-style:italic;
+}
+.card-lk{
+  font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--gold);background:none;border:none;transition:color var(--tf);cursor:pointer;
+}
+.card-lk:hover{color:var(--gold-lt)}
+.gold-hr{
+  height:1px;margin:0 22px 18px;
+  background:linear-gradient(90deg,var(--gold) 0%,rgba(201,169,110,.3) 60%,transparent 100%);
+}
+.card-b{padding:0 22px 22px}
+
+/* ═══════════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════════ */
+.svc-cat{
+  font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin:18px 0 10px;
+  display:flex;align-items:center;gap:10px;
+}
+.svc-cat::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--border-lg),transparent)}
+
+.svc-row{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 14px;
+  background:var(--bg-3);border:1px solid var(--border);
+  border-radius:var(--r-md);margin-bottom:8px;
+  cursor:pointer;transition:all var(--tf);
+}
+.svc-row:hover{border-color:var(--border-lg);background:var(--bg-lt);
+  box-shadow:0 4px 20px rgba(0,0,0,.3);}
+.svc-thumb-wrap{position:relative;width:54px;height:54px;flex-shrink:0}
+.svc-thumb{width:54px;height:54px;border-radius:12px;object-fit:cover;
+  border:1px solid var(--border);}
+.svc-thumb-overlay{
+  position:absolute;inset:0;border-radius:12px;
+  background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity var(--tf);
+}
+.svc-thumb-wrap:hover .svc-thumb-overlay{opacity:1}
+.svc-thumb-overlay svg{width:18px;height:18px;fill:var(--gold)}
+.svc-thumb-input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;border-radius:12px}
+.svc-info{flex:1;min-width:0}
+.svc-n{font-size:14px;font-weight:600;color:var(--txt);margin-bottom:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svc-d{font-size:12px;color:var(--txt-lt);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.svc-dur{font-size:11px;color:var(--txt-lt);white-space:nowrap;margin-right:8px}
+.svc-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;white-space:nowrap;
+  background:var(--gold-grd);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;
+}
+.svc-price sub{font-size:13px;font-family:'DM Sans',sans-serif;font-weight:400;opacity:.7}
+.svc-add{
+  width:34px;height:34px;border-radius:50%;flex-shrink:0;
+  background:var(--gold-grd2);color:#0f0d0b;
+  border:none;font-size:20px;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 10px rgba(201,169,110,.3);transition:all var(--tf);
+}
+.svc-add:hover{transform:rotate(90deg) scale(1.1)}
+
+/* ═══════════════════════════════════════════
+   GALERIE
+═══════════════════════════════════════════ */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 22px 22px}
+.g-cell{aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative;cursor:zoom-in;
+  border:1px solid var(--border)}
+.g-cell img{width:100%;height:100%;object-fit:cover;
+  transition:transform .5s ease,filter .3s ease;filter:brightness(.85) saturate(.9)}
+.g-cell:hover img{transform:scale(1.08);filter:brightness(1) saturate(1.1)}
+.g-over{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(15,13,11,.85) 0%,transparent 60%);
+  opacity:0;transition:opacity var(--tm);
+  display:flex;align-items:flex-end;padding:10px 12px;
+}
+.g-cell:hover .g-over{opacity:1}
+.g-lbl{font-size:11px;font-weight:600;color:var(--gold-lt);letter-spacing:.04em}
+
+/* ═══════════════════════════════════════════
+   À PROPOS
+═══════════════════════════════════════════ */
+.about-text{font-size:14px;line-height:1.9;color:var(--txt-md);margin-bottom:20px}
+.about-feats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.about-feat{
+  display:flex;align-items:center;gap:10px;
+  background:var(--bg-3);border:1px solid var(--border);
+  border-radius:var(--r-sm);padding:12px 14px;
+  font-size:13px;font-weight:500;color:var(--txt-md);
+  transition:all var(--tf);
+}
+.about-feat:hover{border-color:var(--border-lg);color:var(--gold)}
+.about-feat img{width:28px;height:28px;border-radius:6px;object-fit:cover;flex-shrink:0;filter:brightness(.9)}
+
+/* ═══════════════════════════════════════════
+   HORAIRES
+═══════════════════════════════════════════ */
+.h-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 0;border-bottom:1px solid rgba(201,169,110,.07);font-size:14px;
+}
+.h-row:last-child{border-bottom:none}
+.h-day{font-weight:500;color:var(--txt-md)}
+.h-day.today{color:var(--gold);font-weight:600}
+.h-time{color:var(--txt-lt)}
+.h-closed{color:#b94040;font-size:13px}
+.badge-open{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(76,175,80,.12);color:#4caf50;
+  border-radius:10px;font-size:9px;font-weight:800;
+  letter-spacing:.07em;padding:2px 8px;text-transform:uppercase;margin-left:7px;
+}
+
+/* ═══════════════════════════════════════════
+   MAP
+═══════════════════════════════════════════ */
+.map-wrap{overflow:hidden;border-radius:0 0 var(--r-xl) var(--r-xl)}
+.map-wrap iframe{width:100%;height:210px;border:none;display:block;
+  filter:sepia(.3) saturate(.7) invert(.05)}
+.map-placeholder{
+  height:210px;background:var(--bg-3);border-top:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;color:var(--txt-lt);position:relative;overflow:hidden;
+}
+.map-placeholder::before{
+  content:'';position:absolute;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+.map-ph-img{width:52px;height:52px;border-radius:12px;object-fit:cover;
+  position:relative;z-index:1;filter:brightness(.7);border:1px solid var(--border)}
+.map-ph-txt{font-size:13px;font-weight:500;position:relative;z-index:1;color:var(--txt-md)}
+.map-ph-sub{font-size:11px;position:relative;z-index:1;text-align:center;max-width:220px}
+.map-bar{padding:16px 22px}
+.map-addr{font-size:14px;font-weight:600;color:var(--txt);margin-bottom:2px}
+.map-city{font-size:13px;color:var(--txt-lt);margin-bottom:12px}
+.btn-maps{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:11px;
+  background:transparent;border:1px solid var(--border-lg);
+  border-radius:var(--r-sm);font-size:13px;font-weight:600;color:var(--txt-md);
+  transition:all var(--tf);
+}
+.btn-maps:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ═══════════════════════════════════════════
+   SIDEBAR BOOKING WIDGET
+═══════════════════════════════════════════ */
+.sidebar{position:sticky;top:74px}
+
+.bw{
+  background:var(--bg-2);border:1px solid var(--border);
+  border-radius:var(--r-xl);margin-bottom:16px;overflow:hidden;
+  box-shadow:var(--sh-card);
+}
+.bw-top{
+  position:relative;padding:0;overflow:hidden;
+  background:var(--bg-3);
+}
+/* Image de fond du widget */
+.bw-top-bg{
+  width:100%;height:140px;object-fit:cover;
+  filter:brightness(.35) saturate(.8);
+  display:block;
+}
+.bw-top-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(15,13,11,.7) 0%,rgba(25,20,14,.5) 100%);
+}
+/* Ligne or déco */
+.bw-top-line{
+  position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.bw-top-content{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:16px;
+}
+.bw-logo{
+  width:52px;height:52px;border-radius:14px;object-fit:cover;
+  border:2px solid var(--border-lg);margin-bottom:10px;
+  box-shadow:0 4px 16px rgba(0,0,0,.4);
+}
+.bw-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:700;color:var(--txt);margin-bottom:2px;
+}
+.bw-title em{
+  background:var(--gold-grd);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;font-style:italic;
+}
+.bw-sub{font-size:11px;color:var(--txt-lt);letter-spacing:.04em}
+
+.bw-body{padding:18px}
+.bw-lbl{
+  display:block;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--txt-lt);margin-bottom:7px;
+}
+.bw-field{margin-bottom:14px}
+.bw-sel,.bw-inp{
+  width:100%;padding:10px 13px;
+  background:var(--bg-3);border:1px solid var(--border);
+  border-radius:var(--r-md);font-size:14px;color:var(--txt);
+  outline:none;appearance:none;transition:border-color var(--tf);
+}
+.bw-sel:focus,.bw-inp:focus{border-color:var(--gold)}
+.bw-sel option{background:var(--bg-2)}
+
+.date-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.d-btn{
+  background:var(--bg-3);border:1px solid var(--border);
+  border-radius:var(--r-sm);padding:8px 2px;text-align:center;cursor:pointer;
+  transition:all var(--tf);
+}
+.d-btn:hover{border-color:var(--border-lg)}
+.d-btn.active{
+  background:transparent;border:1px solid var(--gold);
+  box-shadow:0 0 12px rgba(201,169,110,.2);
+}
+.d-name{font-size:8px;font-weight:700;letter-spacing:.05em;color:var(--txt-lt)}
+.d-num{font-size:16px;font-weight:700;color:var(--txt);margin:2px 0}
+.d-slots{font-size:8px;color:var(--gold)}
+.d-btn.active .d-name{color:var(--gold-lt)}
+.d-btn.active .d-num{color:var(--gold-lt)}
+
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.t-slot{
+  background:var(--bg-3);border:1px solid var(--border);
+  border-radius:var(--r-sm);padding:9px 3px;text-align:center;cursor:pointer;
+  font-size:12px;font-weight:500;color:var(--txt-md);transition:all var(--tf);
+}
+.t-slot:hover{border-color:var(--gold);color:var(--gold)}
+.t-slot.active{
+  background:transparent;border-color:var(--gold);color:var(--gold-lt);
+  box-shadow:0 0 10px rgba(201,169,110,.2);
+}
+.t-slot.taken{opacity:.25;cursor:not-allowed;text-decoration:line-through}
+
+.bw-cta{
+  width:100%;padding:14px;background:var(--gold-grd2);color:#0f0d0b;border:none;
+  border-radius:var(--r-md);font-size:15px;font-weight:700;
+  box-shadow:0 4px 20px rgba(201,169,110,.3);transition:all var(--tm);
+  margin-top:16px;margin-bottom:8px;
+}
+.bw-cta:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(201,169,110,.4)}
+.bw-note{font-size:11px;color:var(--txt-lt);text-align:center}
+
+/* Contact card */
+.contact-card{
+  background:var(--bg-2);border:1px solid var(--border);
+  border-radius:var(--r-xl);padding:16px 18px;
+  box-shadow:var(--sh-card);
+}
+.c-item{display:flex;align-items:center;gap:12px;padding:10px 0;
+  border-bottom:1px solid rgba(201,169,110,.06)}
+.c-item:last-child{border-bottom:none}
+.c-icon{
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;
+  background:var(--bg-3);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  transition:border-color var(--tf);
+}
+.c-item:hover .c-icon{border-color:var(--border-lg)}
+.c-icon img{width:20px;height:20px;object-fit:contain;filter:brightness(.8)}
+.c-lbl{font-size:10px;color:var(--txt-lt);margin-bottom:1px;letter-spacing:.04em}
+.c-val{font-size:13px;font-weight:600;color:var(--txt-md);transition:color var(--tf)}
+.c-val:hover{color:var(--gold)}
+
+/* ═══════════════════════════════════════════
+   WHATSAPP FLOTTANT
+═══════════════════════════════════════════ */
+#btn-wa{
+  position:fixed;bottom:24px;right:20px;z-index:800;
+  width:56px;height:56px;border-radius:50%;border:none;
+  background:#25D366;
+  box-shadow:0 4px 20px rgba(37,211,102,.4);
+  display:flex;align-items:center;justify-content:center;
+  text-decoration:none;
+  animation:wa-float 3s ease-in-out infinite;transition:background var(--tf),transform var(--tf);
+}
+@keyframes wa-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#btn-wa:hover{background:#20bb5a;animation:none;transform:scale(1.1)}
+#btn-wa svg{width:26px;height:26px;fill:#fff}
+.wa-tip{
+  position:absolute;right:66px;top:50%;transform:translateY(-50%);
+  background:var(--bg-2);border:1px solid var(--border);color:var(--txt);
+  border-radius:8px;padding:7px 12px;font-size:12px;font-weight:500;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity var(--tf);
+  box-shadow:0 4px 16px rgba(0,0,0,.4);
+}
+.wa-tip::after{content:'';position:absolute;right:-5px;top:50%;transform:translateY(-50%);
+  border:5px solid transparent;border-left-color:var(--border);border-right:0}
+#btn-wa:hover .wa-tip{opacity:1}
+
+/* ═══════════════════════════════════════════
+   MODAL
+═══════════════════════════════════════════ */
+.overlay{
+  display:none;position:fixed;inset:0;z-index:1100;
+  background:rgba(0,0,0,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  align-items:center;justify-content:center;padding:16px;
+}
+.overlay.open{display:flex}
+.modal-box{
+  width:100%;max-width:500px;max-height:92vh;overflow-y:auto;
+  background:var(--bg-2);border:1px solid var(--border-lg);
+  border-radius:var(--r-xl);overflow:hidden;
+  box-shadow:0 20px 80px rgba(0,0,0,.6),var(--glow-sm);
+  animation:pop var(--tp);
+}
+@keyframes pop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-top{
+  background:var(--bg-3);border-bottom:1px solid var(--border);
+  padding:22px 26px;display:flex;justify-content:space-between;align-items:flex-start;
+  position:relative;overflow:hidden;
+}
+.modal-top::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 20% 50%,rgba(201,169,110,.08),transparent 70%);
+}
+.modal-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:700;color:var(--txt);
+  margin-bottom:3px;position:relative;z-index:1;
+}
+.modal-title em{
+  background:var(--gold-grd);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;font-style:italic;
+}
+.modal-sub{font-size:12px;color:var(--txt-lt);position:relative;z-index:1;letter-spacing:.04em}
+.modal-x{
+  background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--txt-md);
+  width:34px;height:34px;border-radius:50%;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--tf);flex-shrink:0;position:relative;z-index:1;
+}
+.modal-x:hover{background:var(--rose);border-color:var(--rose);color:#fff}
+.steps-bar{display:flex;gap:5px;padding:14px 26px 0}
+.step-bar{flex:1;height:2px;border-radius:1px;background:rgba(201,169,110,.1);
+  transition:background var(--tm)}
+.step-bar.done{background:var(--gold-grd2)}
+.modal-body{padding:18px 26px 24px}
+.m-step{display:none}.m-step.active{display:block}
+.step-lbl{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px}
+.m-2col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m-field{margin-bottom:11px}
+.m-lbl{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--txt-lt);margin-bottom:6px}
+.m-inp,.m-sel,.m-area{
+  width:100%;padding:10px 13px;
+  background:var(--bg-3);border:1px solid var(--border);
+  border-radius:var(--r-md);font-size:14px;color:var(--txt);
+  outline:none;transition:border-color var(--tf);
+}
+.m-inp:focus,.m-sel:focus,.m-area:focus{border-color:var(--gold)}
+.m-sel option{background:var(--bg-2)}
+.m-area{resize:vertical;min-height:68px}
+.m-actions{display:flex;gap:8px;margin-top:16px}
+.btn-m-next{flex:1;padding:12px;background:var(--gold-grd2);color:#0f0d0b;border:none;
+  border-radius:var(--r-md);font-size:14px;font-weight:700;
+  box-shadow:0 3px 14px rgba(201,169,110,.3);transition:all var(--tf)}
+.btn-m-next:hover{transform:translateY(-1px)}
+.btn-m-next:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-m-confirm{flex:1;padding:12px;
+  background:linear-gradient(135deg,#3d8c40,#2d7d32);color:#fff;border:none;
+  border-radius:var(--r-md);font-size:14px;font-weight:700;
+  box-shadow:0 3px 14px rgba(45,125,50,.3);transition:all var(--tf)}
+.btn-m-confirm:hover{transform:translateY(-1px)}
+.btn-m-confirm:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-m-back{padding:12px 16px;background:var(--bg-3);border:1px solid var(--border);
+  border-radius:var(--r-md);font-size:14px;color:var(--txt-lt);transition:all var(--tf)}
+.btn-m-back:hover{border-color:var(--border-lg);color:var(--txt)}
+.recap-box{background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r-md);
+  padding:16px;margin-bottom:12px}
+.recap-row{display:flex;justify-content:space-between;align-items:flex-start;
+  padding:7px 0;border-bottom:1px solid rgba(201,169,110,.06);font-size:13px}
+.recap-row:last-child{border-bottom:none}
+.recap-k{color:var(--txt-lt);flex-shrink:0;margin-right:8px}
+.recap-v{font-weight:600;color:var(--txt);text-align:right;max-width:65%}
+.recap-price{font-family:'Cormorant Garamond',serif;font-size:18px;
+  background:var(--gold-grd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.modal-note{font-size:11px;color:var(--txt-lt);text-align:center;margin-top:9px}
+.success-wrap{text-align:center;padding:16px 0 6px}
+.success-img{width:80px;height:80px;border-radius:20px;object-fit:cover;
+  margin:0 auto 16px;display:block;border:2px solid var(--border-lg);
+  box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.success-h{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;
+  color:var(--txt);margin-bottom:10px}
+.success-h em{background:var(--gold-grd);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;font-style:italic}
+.success-p{font-size:14px;color:var(--txt-md);line-height:1.8}
+
+/* ═══════════════════════════════════════════
+   ESPACE ADMIN (conservé identique en logique)
+═══════════════════════════════════════════ */
+#admin-overlay{
+  display:none;position:fixed;inset:0;z-index:2000;
+  background:rgba(0,0,0,.8);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  align-items:center;justify-content:center;padding:12px;
+}
+#admin-overlay.open{display:flex}
+.admin-panel{
+  width:100%;max-width:860px;max-height:94vh;
+  background:var(--bg-2);border:1px solid var(--border-lg);
+  border-radius:var(--r-xl);overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 20px 80px rgba(0,0,0,.7),var(--glow-sm);
+  animation:pop var(--tp);
+}
+.admin-topbar{
+  background:var(--bg-3);border-bottom:1px solid var(--border);
+  padding:16px 22px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+  position:relative;overflow:hidden;
+}
+.admin-topbar::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 80% 50%,rgba(201,169,110,.06),transparent 60%)}
+.admin-top-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;
+  color:var(--txt);position:relative;z-index:1}
+.admin-top-title em{background:var(--gold-grd);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;font-style:italic}
+.admin-close{background:rgba(255,255,255,.06);border:1px solid var(--border);color:var(--txt-md);
+  width:34px;height:34px;border-radius:50%;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all var(--tf);position:relative;z-index:1;flex-shrink:0}
+.admin-close:hover{background:var(--rose);border-color:var(--rose);color:#fff}
+/* Login */
+.admin-login{flex:1;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;padding:40px 30px}
+.al-img{width:76px;height:76px;border-radius:18px;object-fit:cover;
+  margin-bottom:16px;border:1px solid var(--border-lg);
+  box-shadow:0 4px 20px rgba(0,0,0,.4);filter:brightness(.85)}
+.al-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;
+  color:var(--txt);margin-bottom:5px}
+.al-sub{font-size:13px;color:var(--txt-lt);margin-bottom:26px;text-align:center}
+.al-field{width:100%;max-width:280px;margin-bottom:12px}
+.al-inp{width:100%;padding:12px 15px;background:var(--bg-3);border:1px solid var(--border);
+  border-radius:var(--r-md);font-size:15px;color:var(--txt);outline:none;
+  transition:border-color var(--tf)}
+.al-inp:focus{border-color:var(--gold)}
+.btn-al{background:var(--gold-grd2);color:#0f0d0b;border:none;border-radius:var(--r-md);
+  padding:12px 40px;font-size:15px;font-weight:700;
+  box-shadow:0 3px 14px rgba(201,169,110,.3);transition:all var(--tf)}
+.btn-al:hover{transform:translateY(-1px)}
+.al-err{color:#f44336;font-size:13px;margin-top:10px;display:none}
+.al-hint{font-size:11px;color:var(--txt-lt);margin-top:12px}
+/* Tabs */
+.admin-tabs{display:flex;background:var(--bg-3);border-bottom:1px solid var(--border);
+  flex-shrink:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.admin-tab{flex:1;min-width:80px;padding:12px 8px;border:none;background:transparent;
+  font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--txt-lt);border-bottom:2px solid transparent;cursor:pointer;
+  transition:all var(--tf);white-space:nowrap}
+.admin-tab.active{color:var(--gold);border-bottom-color:var(--gold);background:var(--bg-2)}
+.admin-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.admin-area{padding:22px}
+.atab{display:none}.atab.active{display:block}
+.admin-st{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;
+  color:var(--txt);margin-bottom:16px}
+.admin-st em{background:var(--gold-grd);-webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;background-clip:text;font-style:italic}
+.af-2col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.af-field{margin-bottom:10px}
+.af-lbl{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--txt-lt);margin-bottom:6px}
+.af-inp,.af-sel,.af-area{
+  width:100%;padding:10px 13px;background:var(--bg-3);border:1px solid var(--border);
+  border-radius:var(--r-md);font-size:14px;color:var(--txt);outline:none;
+  transition:border-color var(--tf);
+}
+.af-inp:focus,.af-sel:focus,.af-area:focus{border-color:var(--gold)}
+.af-sel option,.m-sel option{background:var(--bg-2)}
+.af-area{resize:vertical;min-height:66px}
+.btn-af{width:100%;padding:11px;background:var(--gold-grd2);color:#0f0d0b;border:none;
+  border-radius:var(--r-md);font-size:14px;font-weight:700;
+  box-shadow:0 3px 14px rgba(201,169,110,.3);transition:all var(--tf);margin-top:4px}
+.btn-af:hover{transform:translateY(-1px)}
+.btn-af-dark{width:100%;padding:11px;
+  background:transparent;border:1px solid var(--border-lg);
+  color:var(--txt-md);border-radius:var(--r-md);font-size:14px;font-weight:700;
+  transition:all var(--tf);margin-top:4px}
+.btn-af-dark:hover{border-color:var(--gold);color:var(--gold)}
+.af-ok{display:none;background:rgba(76,175,80,.1);border-left:2px solid #4caf50;
+  color:#4caf50;border-radius:0 6px 6px 0;padding:10px 14px;font-size:13px;margin-top:8px}
+.af-sep{height:1px;margin:18px 0;background:linear-gradient(90deg,var(--gold),rgba(201,169,110,.1),transparent)}
+.af-info{background:rgba(201,169,110,.06);border:1px solid var(--border);
+  border-radius:var(--r-md);padding:14px 16px;margin-bottom:14px}
+.af-info-title{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:7px}
+.af-info-text{font-size:12px;color:var(--txt-lt);line-height:1.75}
+.af-info-text a{color:var(--gold);font-weight:600}
+.af-info-text code{background:var(--bg-3);padding:1px 5px;border-radius:3px;font-size:11px}
+/* Services admin */
+.asvc-item{display:flex;align-items:center;gap:10px;background:var(--bg-3);
+  border:1px solid var(--border);border-radius:var(--r-md);padding:11px 13px;
+  margin-bottom:8px;animation:slide-in .3s ease}
+@keyframes slide-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+.asvc-thumb{width:46px;height:46px;border-radius:var(--r-sm);object-fit:cover;flex-shrink:0;
+  border:1px solid var(--border)}
+.asvc-info{flex:1;min-width:0}
+.asvc-name{font-size:14px;font-weight:600;color:var(--txt);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.asvc-meta{font-size:11px;color:var(--gold);margin-top:2px}
+.asvc-price{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:700;
+  background:var(--gold-grd);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin:0 8px;white-space:nowrap}
+.btn-del{background:rgba(244,67,54,.1);color:#f44336;border:1px solid rgba(244,67,54,.2);
+  padding:6px 11px;border-radius:7px;font-size:12px;font-weight:700;transition:all var(--tf)}
+.btn-del:hover{background:#f44336;border-color:#f44336;color:#fff}
+/* Photo service upload */
+.af-thumb-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.af-thumb-preview{width:56px;height:56px;border-radius:var(--r-sm);object-fit:cover;
+  flex-shrink:0;border:1px solid var(--border-lg)}
+.btn-af-photo{display:flex;align-items:center;gap:7px;position:relative;
+  background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:9px 14px;font-size:13px;font-weight:600;color:var(--txt-lt);
+  cursor:pointer;transition:all var(--tf)}
+.btn-af-photo:hover{border-color:var(--border-lg);color:var(--gold)}
+.btn-af-photo input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.btn-af-photo svg{width:15px;height:15px;fill:currentColor}
+/* RDV */
+.rdv-topbar{display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.btn-export{display:flex;align-items:center;gap:7px;
+  background:rgba(76,175,80,.12);border:1px solid rgba(76,175,80,.25);
+  color:#4caf50;border-radius:var(--r-md);padding:9px 18px;
+  font-size:12px;font-weight:700;transition:all var(--tf)}
+.btn-export:hover{background:rgba(76,175,80,.2);transform:translateY(-1px)}
+.rdv-search{padding:9px 13px;background:var(--bg-3);border:1px solid var(--border);
+  border-radius:var(--r-md);font-size:14px;color:var(--txt);outline:none;
+  width:230px;max-width:100%;transition:border-color var(--tf)}
+.rdv-search:focus{border-color:var(--gold)}
+.rdv-card{background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r-md);
+  padding:14px 16px;margin-bottom:10px;border-left:2px solid var(--gold);
+  transition:all var(--tf);animation:slide-in .3s ease}
+.rdv-card:hover{border-color:var(--border-lg);box-shadow:0 4px 16px rgba(0,0,0,.3)}
+.rdv-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.rdv-client{font-size:15px;font-weight:600;color:var(--txt)}
+.rdv-date{font-family:'Cormorant Garamond',serif;font-size:14px;font-weight:700;color:var(--gold)}
+.rdv-badge{display:inline-block;background:rgba(201,169,110,.12);color:var(--gold);
+  border-radius:8px;padding:2px 9px;font-size:11px;font-weight:600;margin-bottom:5px}
+.rdv-det{font-size:12px;color:var(--txt-lt);line-height:1.8}
+.btn-del-rdv{background:rgba(244,67,54,.1);color:#f44336;border:1px solid rgba(244,67,54,.15);
+  padding:5px 11px;border-radius:6px;font-size:11px;font-weight:700;
+  margin-top:8px;transition:all var(--tf)}
+.btn-del-rdv:hover{background:#f44336;border-color:#f44336;color:#fff}
+.rdv-empty{text-align:center;padding:44px 20px;color:var(--txt-lt)}
+.rdv-empty-img{width:60px;height:60px;border-radius:14px;object-fit:cover;
+  margin:0 auto 12px;display:block;opacity:.3;filter:grayscale(1)}
+/* Horaires admin */
+.ah-row{display:flex;align-items:center;gap:10px;padding:11px 0;
+  border-bottom:1px solid rgba(201,169,110,.06)}
+.ah-row:last-child{border-bottom:none}
+.ah-chk{accent-color:var(--gold);width:16px;height:16px;cursor:pointer;flex-shrink:0}
+.ah-day{width:88px;font-size:14px;font-weight:500;color:var(--txt);cursor:pointer}
+.ah-time{padding:7px 10px;background:var(--bg-3);border:1px solid var(--border);
+  border-radius:7px;font-size:13px;color:var(--txt);outline:none;
+  transition:border-color var(--tf)}
+.ah-time:focus{border-color:var(--gold)}
+.ah-sep{font-size:12px;color:var(--txt-lt)}
+.ah-status{font-size:12px;font-weight:700;min-width:52px}
+/* Photos admin */
+.photo-upload-zone{
+  border:1px dashed var(--border-lg);border-radius:var(--r-md);
+  padding:22px;text-align:center;cursor:pointer;
+  transition:all var(--tf);background:var(--bg-3);position:relative;
+}
+.photo-upload-zone:hover,.photo-upload-zone.drag-over{border-color:var(--gold);
+  background:rgba(201,169,110,.04)}
+.photo-upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.puz-icon{font-size:26px;margin-bottom:7px}
+.puz-title{font-size:14px;font-weight:600;color:var(--txt);margin-bottom:3px}
+.puz-sub{font-size:12px;color:var(--txt-lt)}
+.upload-bar{height:3px;background:var(--bg-3);border-radius:2px;
+  overflow:hidden;display:none;margin-top:10px;border:1px solid var(--border)}
+.upload-bar-fill{height:100%;width:0;background:var(--gold-grd2);transition:width .3s ease}
+.photo-grid-admin{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.photo-adm-item{position:relative;aspect-ratio:1;border-radius:var(--r-sm);overflow:hidden;
+  border:1px solid var(--border)}
+.photo-adm-item img{width:100%;height:100%;object-fit:cover;filter:brightness(.85)}
+.photo-adm-del{position:absolute;top:4px;right:4px;width:22px;height:22px;
+  border-radius:50%;background:rgba(244,67,54,.85);color:#fff;border:none;
+  font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.photo-adm-lbl-wrap{position:absolute;bottom:0;left:0;right:0;
+  background:rgba(0,0,0,.7);padding:4px 6px}
+.photo-adm-lbl{width:100%;background:transparent;border:none;color:var(--txt-md);
+  font-size:10px;outline:none;font-family:'DM Sans',sans-serif}
+.photo-msg{font-size:13px;font-weight:600;color:#4caf50;margin-top:8px;display:none}
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(16px);
+  transition:opacity .6s ease,transform .6s var(--tm)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE MOBILE
+═══════════════════════════════════════════ */
+@media(max-width:860px){
+  /* Navbar */
+  #navbar{padding:0 14px;height:58px}
+  .nav-links-desktop{display:none}
+  .hamburger{display:flex}
+  .btn-admin-nav{padding:6px 11px;font-size:10px}
+  .btn-book-nav{padding:8px 16px;font-size:12px}
+  .mobile-menu{top:58px}
+
+  /* Hero — plein écran mais adapté */
+  #hero{height:100svh;min-height:520px;max-height:700px;padding-top:58px}
+  .hero-content{padding:0 16px 40px;flex-direction:column;align-items:flex-start}
+  .hero-title{font-size:clamp(36px,10vw,60px)}
+  .hero-sub{font-size:14px;margin-bottom:22px}
+  .hero-actions{flex-direction:column;align-items:flex-start;gap:10px}
+  .btn-hero-main,.btn-hero-ghost{width:100%;max-width:300px;justify-content:center;padding:13px 24px}
+  .hero-salon-card{display:none}
+  .hero-stats{display:none}
+  .hero-scroll{display:none}
+
+  /* Badges */
+  #salon-badges{padding:18px 14px 4px;gap:7px}
+  .badge{padding:6px 11px;font-size:11px}
+
+  /* Layout */
+  .main-grid{grid-template-columns:1fr;gap:0;padding:0 14px 90px}
+  .sidebar{position:static;margin-top:0}
+
+  /* Cards */
+  .card{border-radius:var(--r-lg);margin-bottom:12px}
+  .card-h{padding:18px 18px 0}
+  .card-b{padding:0 18px 18px}
+  .gold-hr{margin:0 18px 14px}
+
+  /* Services */
+  .svc-row{padding:11px 12px;gap:10px}
+  .svc-thumb-wrap,.svc-thumb{width:48px;height:48px}
+  .svc-n{font-size:13px}
+  .svc-dur{display:none}
+  .svc-price{font-size:20px}
+  .svc-add{width:32px;height:32px;font-size:18px}
+
+  /* Galerie */
+  .gallery-grid{grid-template-columns:repeat(2,1fr);gap:4px;padding:0 18px 18px}
+
+  /* About */
+  .about-feats{grid-template-columns:1fr 1fr}
+
+  /* Widget */
+  .bw{border-radius:var(--r-lg)}
+  .bw-top-bg{height:120px}
+  .bw-body{padding:14px}
+  .date-grid{grid-template-columns:repeat(4,1fr)}
+  .time-grid{grid-template-columns:repeat(4,1fr)}
+
+  /* Contact */
+  .contact-card{border-radius:var(--r-lg);padding:14px 16px}
+
+  /* WA */
+  #btn-wa{bottom:18px;right:14px;width:50px;height:50px}
+  #btn-wa svg{width:24px;height:24px}
+  .wa-tip{display:none}
+
+  /* Admin */
+  .admin-panel{max-height:96vh;border-radius:var(--r-lg)}
+  .admin-area{padding:16px}
+  .af-2col{grid-template-columns:1fr}
+  .rdv-topbar{flex-direction:column}
+  .rdv-search{width:100%}
+
+  /* Modal */
+  .overlay{padding:10px}
+  .modal-box{border-radius:var(--r-lg);max-height:90vh}
+  .modal-top{padding:18px 20px}
+  .modal-body{padding:16px 20px 20px}
+  .m-2col{grid-template-columns:1fr}
+  .steps-bar{padding:12px 20px 0}
+
+  /* Photo admin */
+  .photo-grid-admin{grid-template-columns:repeat(3,1fr)}
+}
+
+@media(max-width:400px){
+  .hero-title{font-size:34px}
+  .date-grid{grid-template-columns:repeat(3,1fr)}
+  .time-grid{grid-template-columns:repeat(3,1fr)}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .about-feats{grid-template-columns:1fr}
+  .photo-grid-admin{grid-template-columns:repeat(2,1fr)}
+  #navbar{padding:0 12px;height:54px}
+  #hero{padding-top:54px}
+  .mobile-menu{top:54px}
+}
+
+/* ═══════════════════════════════════════════
+   AMÉLIORATIONS MOBILES POUR LE DÉMO
+═══════════════════════════════════════════ */
+
+/* Hero — image plein écran centrée */
+@media(max-width:860px){
+  #hero{
+    height:100svh !important;
+    min-height:580px !important;
+    max-height:780px !important;
+    display:flex;
+    align-items:flex-end;
+  }
+  .hero-bg img{
+    object-position:center center !important;
+    filter:brightness(.38) saturate(1.15) !important;
+  }
+  .hero-content{
+    padding:0 20px 48px !important;
+    width:100%;
+  }
+  .hero-title{
+    font-size:clamp(40px,11vw,64px) !important;
+    line-height:.95 !important;
+    margin-bottom:12px !important;
+  }
+  .hero-sub{
+    font-size:14px !important;
+    margin-bottom:26px !important;
+    color:rgba(240,232,220,.8) !important;
+  }
+  .hero-actions{
+    flex-direction:column !important;
+    align-items:stretch !important;
+    gap:10px !important;
+  }
+  .btn-hero-main{
+    width:100% !important;
+    justify-content:center !important;
+    padding:16px 24px !important;
+    font-size:16px !important;
+  }
+  .btn-hero-ghost{
+    width:100% !important;
+    justify-content:center !important;
+    padding:14px 24px !important;
+    font-size:15px !important;
+    border-color:rgba(201,169,110,.4) !important;
+  }
+
+  /* Eyebrow badge */
+  .hero-eyebrow{
+    font-size:10px !important;
+    padding:5px 14px !important;
+    margin-bottom:14px !important;
+  }
+
+  /* Services — plus grands et lisibles */
+  .svc-row{
+    padding:14px 14px !important;
+    gap:12px !important;
+    border-radius:14px !important;
+  }
+  .svc-thumb-wrap,.svc-thumb{
+    width:60px !important;
+    height:60px !important;
+    border-radius:14px !important;
+  }
+  .svc-n{
+    font-size:15px !important;
+    font-weight:700 !important;
+  }
+  .svc-d{
+    font-size:12px !important;
+    display:block !important;
+    margin-top:2px !important;
+  }
+  .svc-price{
+    font-size:22px !important;
+  }
+  .svc-add{
+    width:38px !important;
+    height:38px !important;
+    font-size:22px !important;
+  }
+
+  /* Catégorie service */
+  .svc-cat{
+    font-size:11px !important;
+    margin:20px 0 10px !important;
+  }
+
+  /* Galerie — 2 colonnes carrées */
+  .gallery-grid{
+    grid-template-columns:repeat(2,1fr) !important;
+    gap:6px !important;
+    padding:0 16px 20px !important;
+  }
+  .g-cell{border-radius:14px !important}
+
+  /* Cards */
+  .card{margin-bottom:14px !important}
+  .card-h{padding:20px 18px 0 !important}
+  .card-b{padding:0 18px 20px !important}
+  .gold-hr{margin:0 18px 14px !important}
+  .card-t{font-size:20px !important}
+
+  /* Badges */
+  #salon-badges{
+    padding:20px 14px 8px !important;
+    gap:8px !important;
+  }
+  .badge{
+    padding:7px 13px !important;
+    font-size:12px !important;
+    font-weight:500 !important;
+  }
+
+  /* Navbar — épuré */
+  .btn-book-nav{
+    padding:10px 18px !important;
+    font-size:13px !important;
+  }
+
+  /* Widget réservation — compact */
+  .bw-top-bg{height:130px !important}
+  .bw-title{font-size:22px !important}
+  .bw-body{padding:16px !important}
+  .bw-cta{
+    padding:15px !important;
+    font-size:16px !important;
+    margin-top:14px !important;
+  }
+
+  /* À propos */
+  .about-text{
+    font-size:14px !important;
+    line-height:1.85 !important;
+  }
+  .about-feat{
+    font-size:13px !important;
+    padding:12px 14px !important;
+  }
+
+  /* Map */
+  .map-placeholder{height:180px !important}
+  .btn-maps{font-size:13px !important;padding:12px !important}
+  .map-addr{font-size:14px !important}
+
+  /* Horaires */
+  .h-row{font-size:14px !important;padding:12px 0 !important}
+
+  /* Contact */
+  .c-val{font-size:14px !important}
+  .c-lbl{font-size:11px !important}
+
+  /* WA button plus grand */
+  #btn-wa{
+    width:58px !important;
+    height:58px !important;
+    bottom:20px !important;
+    right:16px !important;
+    box-shadow:0 6px 24px rgba(37,211,102,.5) !important;
+  }
+  #btn-wa svg{width:28px !important;height:28px !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ════ BANNIÈRE DÉMO ════ -->
+<div style="
+  position:fixed;top:0;left:0;right:0;z-index:9999;
+  background:linear-gradient(135deg,#d4b47a,#a07848);
+  color:#0a0806;text-align:center;
+  padding:9px 16px;font-family:'DM Sans',sans-serif;
+  font-size:13px;font-weight:700;letter-spacing:.04em;
+  box-shadow:0 2px 12px rgba(0,0,0,.3);
+">
+  ✨ SITE DÉMO — Exemple Luxe Nails Paris &nbsp;·&nbsp;
+  <span style="font-weight:400;opacity:.8">Votre site sera personnalisé à votre nom · 199€ paiement unique</span>
+</div>
+
+<!-- Décalage pour la bannière -->
+<style>
+  #navbar { top: 38px !important; }
+  #hero   { padding-top: calc(60px + 38px) !important; }
+  .mobile-menu { top: calc(58px + 38px) !important; }
+  @media(max-width:860px){
+    #hero { padding-top: calc(58px + 38px) !important; }
+  }
+  @media(max-width:400px){
+    #hero { padding-top: calc(54px + 38px) !important; }
+  }
+</style>
+
+<!-- ════ NAVBAR ════ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo" id="nav-logo">Mon<em>Studio</em></a>
+  <ul class="nav-links-desktop">
+    <li><a href="#services-sec">Services</a></li>
+    <li><a href="#gallery-sec">Galerie</a></li>
+    <li><a href="#about-sec">À propos</a></li>
+    <li><a href="#map-sec">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-admin-nav" onclick="openAdmin()">
+      <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 110 10A5 5 0 0112 2zm0 12c5.33 0 8 2.67 8 4v2H4v-2c0-1.33 2.67-4 8-4z"/></svg>
+      <span>Admin</span>
+    </button>
+    <button class="btn-book-nav" onclick="openModal()">Réserver →</button>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Menu mobile -->
+<div class="mobile-menu" id="mobile-menu">
+  <nav>
+    <a href="#services-sec" onclick="closeMenu()">Services</a>
+    <a href="#gallery-sec" onclick="closeMenu()">Galerie</a>
+    <a href="#about-sec" onclick="closeMenu()">À propos</a>
+    <a href="#map-sec" onclick="closeMenu()">Contact</a>
+  </nav>
+  <div class="mobile-menu-foot">
+    <button class="btn-menu-book" onclick="closeMenu();openModal()">Prendre Rendez-vous →</button>
+    <button class="btn-menu-admin" onclick="closeMenu();openAdmin()">⚙ Admin</button>
+  </div>
+</div>
+
+<!-- ════ HERO PLEIN ÉCRAN ════ -->
+<section id="hero">
+  <div class="hero-bg">
+    <img id="hero-cover-img"
+      src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=900&h=1200&fit=crop&crop=center&q=90"
+      alt="Studio onglerie" loading="eager" fetchpriority="high"
+      style="object-position:center center;">
+  </div>
+  <div class="hero-gold-line"></div>
+
+  <div class="hero-content">
+    <!-- Texte gauche -->
+    <div class="hero-text">
+      <div class="hero-eyebrow">Studio ouvert · Réservation en ligne</div>
+      <h1 class="hero-title" id="d-name">
+        Mon<em>Studio</em>
+      </h1>
+      <p class="hero-sub" id="d-tagline-hero">
+        Pose gel · Nail art créatif · Manucure spa<br>
+        Produits vegan premium — résultats garantis
+      </p>
+      <div class="hero-actions">
+        <button class="btn-hero-main" onclick="openModal()">Prendre Rendez-vous</button>
+        <button class="btn-hero-ghost"
+          onclick="document.getElementById('gallery-sec').scrollIntoView({behavior:'smooth'})">
+          Voir nos réalisations
+        </button>
+      </div>
+    </div>
+
+    <!-- Carte salon (desktop uniquement) -->
+    <div class="hero-salon-card" id="hero-salon-card">
+      <div class="hero-av">
+        <div id="hero-av-placeholder" style="width:100%;height:100%;background:linear-gradient(135deg,#1a1510,#2a2010);display:flex;align-items:center;justify-content:center;font-size:36px">💅</div>
+      <img id="hero-av-img" src="" alt="Logo" style="display:none;width:100%;height:100%;object-fit:cover">
+        <div class="hero-av-edit">Changer</div>
+        <input type="file" class="hero-av-input" accept="image/*" onchange="changeAvatar(this)">
+      </div>
+      <div class="hero-card-name" id="hero-card-name">Mon Studio</div>
+      <div class="hero-card-tag" id="hero-card-tag">Studio Onglerie</div>
+      <button class="btn-card-book" onclick="openModal()">Réserver →</button>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="hero-scroll"><div class="hero-scroll-line"></div></div>
+</section>
+
+<!-- Badges (mobile sous le hero) -->
+<div id="salon-badges">
+  <span class="badge open"><span class="badge-dot"></span>Ouvert maintenant</span>
+  <span class="badge">Réservation 2 min</span>
+  <span class="badge">Produits Vegan</span>
+  <span class="badge">CB · Espèces</span>
+</div>
+
+<!-- ════ GRILLE PRINCIPALE ════ -->
+<div class="main-grid">
+
+  <!-- Colonne gauche -->
+  <main>
+
+    <article class="card reveal" id="services-sec" style="transition-delay:.05s">
+      <div class="card-h">
+        <h2 class="card-t">Nos <em>prestations</em></h2>
+        <button class="card-lk" onclick="openModal()">Réserver →</button>
+      </div>
+      <div class="gold-hr"></div>
+      <div class="card-b" id="services-list">
+        <p style="font-size:13px;color:var(--txt-lt);text-align:center;padding:20px 0">
+          Ajoutez vos services depuis Admin → Services
+        </p>
+      </div>
+    </article>
+
+    <article class="card reveal" id="gallery-sec" style="transition-delay:.10s">
+      <div class="card-h">
+        <h2 class="card-t">Galerie <em>réalisations</em></h2>
+        <span class="card-lk" id="gallery-counter"></span>
+      </div>
+      <div class="gold-hr"></div>
+      <div id="gallery-container">
+        <div class="gallery-grid">
+          <div class="g-cell"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&h=500&fit=crop&crop=center&q=85" alt="Pose gel" loading="lazy"><div class="g-over"><span class="g-lbl">Pose gel nude</span></div></div>
+          <div class="g-cell"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&h=500&fit=crop&crop=top&q=85" alt="Nail art" loading="lazy"><div class="g-over"><span class="g-lbl">Nail art floral</span></div></div>
+          <div class="g-cell"><img src="https://images.unsplash.com/photo-1563642421748-5047b6585a4a?w=500&h=500&fit=crop&crop=center&q=85" alt="Baby boomer" loading="lazy"><div class="g-over"><span class="g-lbl">Baby boomer</span></div></div>
+          <div class="g-cell"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&h=500&fit=crop&crop=bottom&q=85" alt="French" loading="lazy"><div class="g-over"><span class="g-lbl">French élégante</span></div></div>
+          <div class="g-cell"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&h=500&fit=crop&crop=left&q=85" alt="Ombré" loading="lazy"><div class="g-over"><span class="g-lbl">Ombré nacré</span></div></div>
+          <div class="g-cell"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=500&h=500&fit=crop&crop=right&q=85" alt="Nail art" loading="lazy"><div class="g-over"><span class="g-lbl">Nail art géo</span></div></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card reveal" id="about-sec" style="transition-delay:.15s">
+      <div class="card-h"><h2 class="card-t">À propos du <em>studio</em></h2></div>
+      <div class="gold-hr"></div>
+      <div class="card-b">
+        <p class="about-text" id="d-about">
+          Bienvenue dans notre studio onglerie professionnel. Spécialisées dans les soins naturels
+          et le nail art créatif, nous vous accueillons dans un cadre élégant pour sublimer vos ongles.
+          Produits premium, 100% vegan et non-toxiques.
+        </p>
+        <div class="about-feats">
+          <div class="about-feat"><img src="https://images.unsplash.com/photo-1505751171710-1f6d0ace5a85?w=56&h=56&fit=crop" alt="">Produits vegan</div>
+          <div class="about-feat"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=56&h=56&fit=crop" alt="">Expertes certifiées</div>
+          <div class="about-feat"><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=56&h=56&fit=crop&crop=top" alt="">Nail art sur mesure</div>
+          <div class="about-feat"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=56&h=56&fit=crop" alt="">Matériel stérilisé</div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card reveal" style="transition-delay:.20s">
+      <div class="card-h"><h2 class="card-t">Horaires <em>d'ouverture</em></h2></div>
+      <div class="gold-hr"></div>
+      <div class="card-b" id="hours-display"></div>
+    </article>
+
+    <article class="card reveal" id="map-sec" style="transition-delay:.25s">
+      <div class="card-h"><h2 class="card-t">Nous <em>trouver</em></h2></div>
+      <div class="gold-hr"></div>
+      <div id="map-container"></div>
+      <div class="map-bar">
+        <div class="map-addr" id="d-address">Adresse à configurer dans Admin → Salon</div>
+        <div class="map-city" id="d-city-zip"></div>
+        <button class="btn-maps" onclick="openGoogleMaps()">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="var(--gold)"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          Ouvrir dans Google Maps
+        </button>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Sidebar -->
+  <aside>
+    <div class="sidebar">
+
+      <!-- Widget réservation -->
+      <div class="bw reveal" style="transition-delay:.08s">
+        <div class="bw-top">
+          <img class="bw-top-bg"
+            src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=700&h=200&fit=crop&crop=bottom"
+            alt="" loading="lazy">
+          <div class="bw-top-overlay"></div>
+          <div class="bw-top-line"></div>
+          <div class="bw-top-content">
+            <img class="bw-logo" id="bw-logo-img"
+              src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=120&h=120&fit=crop&crop=center"
+              alt="">
+            <div class="bw-title">Réserver <em>en ligne</em></div>
+            <div class="bw-sub">Choisissez votre créneau</div>
+          </div>
+        </div>
+        <div class="bw-body">
+          <div class="bw-field">
+            <label class="bw-lbl">Prestation</label>
+            <select class="bw-sel" id="w-service"></select>
+          </div>
+          <div class="bw-field">
+            <label class="bw-lbl">Date</label>
+            <div class="date-grid" id="w-dates"></div>
+          </div>
+          <div class="bw-field">
+            <label class="bw-lbl">Heure</label>
+            <div class="time-grid">
+              <button class="t-slot" onclick="pickTime(this)">09:00</button>
+              <button class="t-slot" onclick="pickTime(this)">09:30</button>
+              <button class="t-slot taken">10:00</button>
+              <button class="t-slot" onclick="pickTime(this)">10:30</button>
+              <button class="t-slot" onclick="pickTime(this)">11:00</button>
+              <button class="t-slot taken">11:30</button>
+              <button class="t-slot" onclick="pickTime(this)">14:00</button>
+              <button class="t-slot" onclick="pickTime(this)">14:30</button>
+              <button class="t-slot" onclick="pickTime(this)">15:00</button>
+            </div>
+          </div>
+          <button class="bw-cta" onclick="openModal()">Continuer →</button>
+          <p class="bw-note">Confirmation immédiate · Sans frais</p>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="contact-card reveal" style="transition-delay:.14s">
+        <div class="c-item" id="contact-phone-row">
+          <div class="c-icon"><img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?w=40&h=40&fit=crop" alt=""></div>
+          <div><div class="c-lbl">Téléphone</div><a href="tel:" class="c-val" id="d-phone">—</a></div>
+        </div>
+        <div class="c-item" id="contact-insta-row">
+          <div class="c-icon"><img src="https://images.unsplash.com/photo-1611262588024-d12430b98920?w=40&h=40&fit=crop" alt=""></div>
+          <div><div class="c-lbl">Instagram</div><a href="#" class="c-val" id="d-instagram">—</a></div>
+        </div>
+        <div class="c-item" id="contact-email-row">
+          <div class="c-icon"><img src="https://images.unsplash.com/photo-1596526131083-e8c633c948d2?w=40&h=40&fit=crop" alt=""></div>
+          <div><div class="c-lbl">Email</div><a href="mailto:" class="c-val" id="d-email">—</a></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon" style="background:linear-gradient(135deg,#25D366,#128C7E);border:none">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.113.552 4.093 1.512 5.812L0 24l6.388-1.488A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.832 9.832 0 01-5.13-1.383l-.368-.218-3.793.882.918-3.689-.24-.378A9.823 9.823 0 012.182 12C2.182 6.574 6.574 2.182 12 2.182S21.818 6.574 21.818 12 17.426 21.818 12 21.818z"/></svg>
+          </div>
+          <div><div class="c-lbl">WhatsApp</div><a id="d-wa" href="#" class="c-val">Message direct</a></div>
+        </div>
+      </div>
+
+    </div>
+  </aside>
+</div>
+
+<!-- ════ WHATSAPP FLOTTANT ════ -->
+<a id="btn-wa" href="#" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.113.552 4.093 1.512 5.812L0 24l6.388-1.488A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.832 9.832 0 01-5.13-1.383l-.368-.218-3.793.882.918-3.689-.24-.378A9.823 9.823 0 012.182 12C2.182 6.574 6.574 2.182 12 2.182S21.818 6.574 21.818 12 17.426 21.818 12 21.818z"/></svg>
+  <span class="wa-tip">Écrire sur WhatsApp</span>
+</a>
+
+<!-- ════ MODAL RÉSERVATION ════ -->
+<div class="overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-top">
+      <div>
+        <h2 class="modal-title">Réservation <em>en ligne</em></h2>
+        <p class="modal-sub" id="modal-sub-txt">Choisissez votre prestation</p>
+      </div>
+      <button class="modal-x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="steps-bar">
+      <div class="step-bar" id="sb1"></div>
+      <div class="step-bar" id="sb2"></div>
+      <div class="step-bar" id="sb3"></div>
+    </div>
+    <div class="modal-body">
+      <div class="m-step" id="ms1">
+        <p class="step-lbl">Étape 1/3 — Vos informations</p>
+        <div class="m-2col">
+          <div class="m-field"><label class="m-lbl">Prénom *</label><input type="text" class="m-inp" id="f-prenom" placeholder="Votre prénom" autocomplete="given-name"></div>
+          <div class="m-field"><label class="m-lbl">Nom *</label><input type="text" class="m-inp" id="f-nom" placeholder="Votre nom" autocomplete="family-name"></div>
+        </div>
+        <div class="m-field"><label class="m-lbl">Téléphone *</label><input type="tel" class="m-inp" id="f-tel" placeholder="+33 6 ..." autocomplete="tel"></div>
+        <div class="m-field"><label class="m-lbl">Email</label><input type="email" class="m-inp" id="f-email" placeholder="votre@email.fr" autocomplete="email"></div>
+        <div class="m-actions"><button class="btn-m-next" onclick="goStep(2)">Choisir ma prestation →</button></div>
+      </div>
+      <div class="m-step" id="ms2">
+        <p class="step-lbl">Étape 2/3 — Prestation & créneau</p>
+        <div class="m-field"><label class="m-lbl">Prestation *</label><select class="m-sel" id="f-service"></select></div>
+        <div class="m-2col">
+          <div class="m-field"><label class="m-lbl">Date *</label><input type="date" class="m-inp" id="f-date"></div>
+          <div class="m-field"><label class="m-lbl">Heure *</label>
+            <select class="m-sel" id="f-time">
+              <option>09:00</option><option>09:30</option><option>10:00</option>
+              <option>10:30</option><option>11:00</option><option>11:30</option>
+              <option>14:00</option><option>14:30</option><option>15:00</option>
+              <option>15:30</option><option>16:00</option><option>16:30</option>
+              <option>17:00</option><option>17:30</option>
+            </select>
+          </div>
+        </div>
+        <div class="m-field"><label class="m-lbl">Message</label><textarea class="m-area" id="f-note" placeholder="Style souhaité, allergies..."></textarea></div>
+        <div class="m-actions"><button class="btn-m-back" onclick="goStep(1)">← Retour</button><button class="btn-m-next" onclick="goStep(3)">Vérifier →</button></div>
+      </div>
+      <div class="m-step" id="ms3">
+        <p class="step-lbl">Étape 3/3 — Confirmation</p>
+        <div class="recap-box" id="recap-box"></div>
+        <div class="m-actions">
+          <button class="btn-m-back" onclick="goStep(2)">← Modifier</button>
+          <button class="btn-m-confirm" id="btn-confirm" onclick="submitBooking()">Confirmer</button>
+        </div>
+        <p class="modal-note" id="modal-note">Email de confirmation automatique</p>
+      </div>
+      <div class="m-step" id="ms-ok">
+        <div class="success-wrap">
+          <img class="success-img" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=160&h=160&fit=crop&crop=top" alt="RDV confirmé">
+          <h3 class="success-h">RDV <em>confirmé !</em></h3>
+          <p class="success-p">Merci pour votre réservation.<br>À très bientôt dans notre studio !</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ ESPACE ADMIN ════ -->
+<div id="admin-overlay" onclick="if(event.target===this)closeAdmin()">
+  <div class="admin-panel">
+    <div class="admin-topbar">
+      <h2 class="admin-top-title">Espace <em>Admin</em></h2>
+      <button class="admin-close" onclick="closeAdmin()">✕</button>
+    </div>
+    <div class="admin-login" id="admin-login">
+      <div style="width:76px;height:76px;border-radius:18px;background:var(--bg-3);border:1px solid var(--border-lg);display:flex;align-items:center;justify-content:center;margin-bottom:16px;font-size:32px">💅</div>
+      <h3 class="al-title">Connexion</h3>
+      <p class="al-sub">Mot de passe propriétaire</p>
+      <div class="al-field"><input type="password" class="al-inp" id="al-pw" placeholder="Mot de passe" onkeydown="if(event.key==='Enter')loginAdmin()"></div>
+      <button class="btn-al" onclick="loginAdmin()">Accéder</button>
+      <p class="al-err" id="al-err">Mot de passe incorrect</p>
+      <p class="al-hint">Défaut : admin2025</p>
+    </div>
+    <div id="admin-content" style="display:none;flex-direction:column;flex:1;overflow:hidden">
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchTab('rdv',this)">Rendez-vous</button>
+        <button class="admin-tab" onclick="switchTab('services',this)">Services</button>
+        <button class="admin-tab" onclick="switchTab('photos',this)">Photos</button>
+        <button class="admin-tab" onclick="switchTab('salon',this)">Salon</button>
+        <button class="admin-tab" onclick="switchTab('horaires',this)">Horaires</button>
+      </div>
+      <div class="admin-scroll"><div class="admin-area">
+
+        <!-- RDV -->
+        <div class="atab active" id="atab-rdv">
+          <div class="rdv-topbar">
+            <h3 class="admin-st" style="margin-bottom:0">Rendez-vous <em>reçus</em> <span id="rdv-badge" style="font:400 13px 'DM Sans';color:var(--txt-lt)"></span></h3>
+            <button class="btn-export" onclick="exportCSV()">Exporter Excel/CSV</button>
+          </div>
+          <input type="search" class="rdv-search" id="rdv-search" placeholder="Rechercher..." oninput="renderRdvList()" style="margin-bottom:12px">
+          <div id="rdv-list"></div>
+        </div>
+
+        <!-- SERVICES -->
+        <div class="atab" id="atab-services">
+          <h3 class="admin-st">Ajouter un <em>service</em></h3>
+          <div class="af-field">
+            <label class="af-lbl">Photo de la prestation</label>
+            <div class="af-thumb-row">
+              <img class="af-thumb-preview" id="as-img-preview"
+                src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=120&h=120&fit=crop&crop=center" alt="">
+              <div>
+                <button class="btn-af-photo">
+                  <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zm-8.5-5.5l-2.51 3.01L7 14l-3 4h16l-5-6.5z"/></svg>
+                  Uploader depuis le téléphone
+                  <input type="file" accept="image/*" onchange="handleServicePhoto(this,'as-img-preview','as-img-data')">
+                </button>
+                <input type="hidden" id="as-img-data">
+                <p style="font-size:11px;color:var(--txt-lt);margin-top:5px">ou lien URL :</p>
+                <input type="url" class="af-inp" id="as-img-url" placeholder="https://..." oninput="document.getElementById('as-img-preview').src=this.value" style="margin-top:5px;font-size:13px;padding:8px 12px">
+              </div>
+            </div>
+          </div>
+          <div class="af-2col">
+            <div class="af-field"><label class="af-lbl">Nom *</label><input type="text" class="af-inp" id="as-name" placeholder="Pose en gel"></div>
+            <div class="af-field"><label class="af-lbl">Catégorie</label><input type="text" class="af-inp" id="as-cat" placeholder="Gel · Nail Art · Soins"></div>
+          </div>
+          <div class="af-2col">
+            <div class="af-field"><label class="af-lbl">Prix (€) *</label><input type="number" class="af-inp" id="as-price" placeholder="45" min="0"></div>
+            <div class="af-field"><label class="af-lbl">Durée</label><input type="text" class="af-inp" id="as-dur" placeholder="60 min"></div>
+          </div>
+          <div class="af-field"><label class="af-lbl">Description</label><textarea class="af-area" id="as-desc" placeholder="Courte description..."></textarea></div>
+          <button class="btn-af" onclick="addService()">Ajouter ce service</button>
+          <div class="af-ok" id="as-ok">Service ajouté !</div>
+          <div class="af-sep"></div>
+          <h3 class="admin-st">Services <em>actuels</em></h3>
+          <div id="admin-svc-list"></div>
+        </div>
+
+        <!-- PHOTOS -->
+        <div class="atab" id="atab-photos">
+          <h3 class="admin-st">Photos <em>galerie</em></h3>
+          <p style="font-size:13px;color:var(--txt-lt);margin-bottom:14px">
+            Uploadez vos photos depuis le téléphone. Elles remplacent les photos par défaut.
+          </p>
+          <div class="photo-upload-zone" id="photo-drop">
+            <input type="file" accept="image/*" multiple onchange="handleGalleryUpload(this.files)">
+            <div class="puz-icon">📷</div>
+            <div class="puz-title">Appuyer pour sélectionner des photos</div>
+            <div class="puz-sub">Plusieurs photos à la fois · Compressées automatiquement</div>
+          </div>
+          <div class="upload-bar" id="upload-bar"><div class="upload-bar-fill" id="upload-bar-fill"></div></div>
+          <div class="photo-msg" id="photo-msg"></div>
+          <div class="af-sep"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+            <h3 class="admin-st" style="margin-bottom:0">Photos <em>actuelles</em></h3>
+            <button onclick="clearGallery()" style="background:rgba(244,67,54,.1);color:#f44336;border:1px solid rgba(244,67,54,.2);padding:6px 11px;border-radius:7px;font-size:12px;font-weight:700;cursor:pointer">Tout supprimer</button>
+          </div>
+          <div class="photo-grid-admin" id="photo-grid-admin">
+            <p style="font-size:13px;color:var(--txt-lt);grid-column:1/-1">Aucune photo — photos par défaut affichées.</p>
+          </div>
+        </div>
+
+        <!-- SALON -->
+        <div class="atab" id="atab-salon">
+          <h3 class="admin-st">Informations <em>du salon</em></h3>
+          <div class="af-info">
+            <div class="af-info-title">EmailJS — Recevoir les réservations par email</div>
+            <p class="af-info-text">
+              Compte gratuit sur <a href="https://www.emailjs.com" target="_blank">emailjs.com</a> →
+              Connecter Gmail → Template avec
+              <code>{{client_name}}</code> <code>{{service}}</code> <code>{{rdv_date}}</code> <code>{{client_phone}}</code>
+            </p>
+            <div class="af-2col" style="margin-top:10px">
+              <div class="af-field"><label class="af-lbl">Public Key</label><input type="text" class="af-inp" id="ej-pk" placeholder="abc123..."></div>
+              <div class="af-field"><label class="af-lbl">Service ID</label><input type="text" class="af-inp" id="ej-sid" placeholder="service_gmail"></div>
+            </div>
+            <div class="af-field"><label class="af-lbl">Template ID</label><input type="text" class="af-inp" id="ej-tid" placeholder="template_rdv"></div>
+          </div>
+          <div class="af-2col">
+            <div class="af-field"><label class="af-lbl">Nom du salon *</label><input type="text" class="af-inp" id="i-name" placeholder="Mon Studio Nails"></div>
+            <div class="af-field"><label class="af-lbl">Téléphone</label><input type="tel" class="af-inp" id="i-phone" placeholder="+33 6 ..."></div>
+          </div>
+          <div class="af-2col">
+            <div class="af-field"><label class="af-lbl">Adresse</label><input type="text" class="af-inp" id="i-address" placeholder="12 Rue ..."></div>
+            <div class="af-field"><label class="af-lbl">Ville</label><input type="text" class="af-inp" id="i-city" placeholder="Paris"></div>
+          </div>
+          <div class="af-2col">
+            <div class="af-field"><label class="af-lbl">Code postal</label><input type="text" class="af-inp" id="i-zip" placeholder="75001"></div>
+            <div class="af-field"><label class="af-lbl">WhatsApp (sans +)</label><input type="text" class="af-inp" id="i-wa" placeholder="33612345678"></div>
+          </div>
+          <div class="af-2col">
+            <div class="af-field"><label class="af-lbl">Email</label><input type="email" class="af-inp" id="i-email" placeholder="contact@..."></div>
+            <div class="af-field"><label class="af-lbl">Instagram</label><input type="text" class="af-inp" id="i-instagram" placeholder="@monstudio"></div>
+          </div>
+          <div class="af-field"><label class="af-lbl">Description</label><textarea class="af-area" id="i-about" placeholder="Présentez votre salon..."></textarea></div>
+          <div class="af-field"><label class="af-lbl">Google Maps iframe src</label><input type="url" class="af-inp" id="i-maps" placeholder="https://www.google.com/maps/embed?..."></div>
+          <button class="btn-af-dark" onclick="saveSalon()">Sauvegarder</button>
+          <div class="af-ok" id="i-ok">Informations mises à jour !</div>
+        </div>
+
+        <!-- HORAIRES -->
+        <div class="atab" id="atab-horaires">
+          <h3 class="admin-st">Gérer les <em>horaires</em></h3>
+          <div id="hours-admin"></div>
+          <button class="btn-af-dark" onclick="saveHours()" style="margin-top:14px">Sauvegarder</button>
+          <div class="af-ok" id="h-ok">Horaires mis à jour !</div>
+        </div>
+
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ JAVASCRIPT (logique identique v6) ════ -->
+<script>
+'use strict';
+const CONFIG={emailjs:{publicKey:'',serviceId:'',templateId:''},whatsappNumber:'',whatsappMsg:'Bonjour, je souhaite prendre rendez-vous',adminPassword:'admin2025',googleMapsUrl:''};
+/* ══ MODE DÉMO — données toujours visibles ══ */
+const DEMO_MODE = true;
+function db(){
+  if(DEMO_MODE) return freshData();
+  try{return JSON.parse(localStorage.getItem(DB))||freshData();}catch(e){return freshData();}
+}
+function dbSave(d){
+  if(DEMO_MODE) return; // pas de sauvegarde en mode démo
+  try{localStorage.setItem(DB,JSON.stringify(d));}catch(e){}
+}
+function freshData(){return{
+  salon:{
+    name:'Luxe Nails Paris',
+    address:'24 Rue de la Paix',
+    city:'Paris',
+    zip:'75002',
+    phone:'+33 6 45 78 12 34',
+    email:'contact@luxenailsparis.fr',
+    instagram:'@luxe.nails.paris',
+    wa:'33645781234',
+    about:'Bienvenue chez Luxe Nails Paris, votre studio onglerie d\'exception au cœur de Paris. Spécialisées dans la pose gel, le nail art créatif et la manucure spa, nous vous accueillons dans un cadre élégant et chaleureux. Nos techniciennes certifiées utilisent exclusivement des produits premium, 100% vegan et non-toxiques, pour des résultats parfaits qui durent.',
+    maps:''
+  },
+  hours:{
+    'Lundi':  {open:false,from:'09:30',to:'19:00'},
+    'Mardi':  {open:true, from:'09:30',to:'19:00'},
+    'Mercredi':{open:true,from:'09:30',to:'19:00'},
+    'Jeudi':  {open:true, from:'09:30',to:'19:00'},
+    'Vendredi':{open:true,from:'09:30',to:'20:00'},
+    'Samedi': {open:true, from:'09:00',to:'19:00'},
+    'Dimanche':{open:false,from:'10:00',to:'17:00'}
+  },
+  services:[
+    {id:1,cat:'Pose Gel',name:'Pose gel complète',price:48,dur:'60 min',desc:'Pose gel sur ongles naturels avec préparation soigneuse. Tenue garantie 4 semaines.',img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=120&h=120&fit=crop'},
+    {id:2,cat:'Pose Gel',name:'Remplissage gel',price:35,dur:'45 min',desc:'Remplissage et remise en forme de votre pose gel existante.',img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=120&h=120&fit=crop&crop=top'},
+    {id:3,cat:'Pose Gel',name:'Baby Boomer / Ombré',price:58,dur:'75 min',desc:'Dégradé délicat french et ombré sur mesure. Effet naturel et lumineux.',img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=120&h=120&fit=crop&crop=bottom'},
+    {id:4,cat:'Nail Art',name:'Nail art créatif',price:70,dur:'90 min',desc:'Création unique sur mesure selon votre inspiration. Motifs, fleurs, géométrie, paillettes.',img:'https://images.unsplash.com/photo-1563642421748-5047b6585a4a?w=120&h=120&fit=crop'},
+    {id:5,cat:'Nail Art',name:'French nail art',price:52,dur:'70 min',desc:'French classique ou revisitée avec touches décoratives élégantes.',img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=120&h=120&fit=crop&crop=left'},
+    {id:6,cat:'Soins',name:'Manucure classique',price:28,dur:'40 min',desc:'Soin complet des mains, limage, cuticules et vernis couleur au choix.',img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=120&h=120&fit=crop&crop=right'},
+    {id:7,cat:'Soins',name:'Spa Mains Premium',price:42,dur:'55 min',desc:'Gommage, masque hydratant, massage relaxant et vernis. Un vrai moment de détente.',img:'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=120&h=120&fit=crop'},
+    {id:8,cat:'Soins',name:'Dépose gel + soin',price:22,dur:'30 min',desc:'Dépose douce sans abîmer l\'ongle naturel, suivie d\'un soin nourrissant.',img:'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=120&h=120&fit=crop'}
+  ],
+  emailjs:{pk:'',sid:'',tid:''},
+  bookings:[],
+  gallery:[],
+  avatar:''
+};}
+function clearPersonalPhotos(){
+  const d=db();
+  if(d.avatar){d.avatar='';dbSave(d);}
+}
+function init(){clearPersonalPhotos();const d=db();renderServices(d);renderHours(d);applyInfo(d);fillSelects(d);buildDates();renderMap(d);setupWA(d);initEJ(d);renderGallery(d);loadAvatar(d);}
+function applyInfo(d){const s=d.salon;const updateName=(el,name)=>{if(!el||!name)return;const p=name.split(' ');el.innerHTML=p[0]+(p.length>1?'<em>'+p.slice(1).join(' ')+'</em>':'');};updateName(document.getElementById('nav-logo'),s.name);updateName(document.getElementById('d-name'),s.name);const hcn=document.getElementById('hero-card-name');if(hcn&&s.name)hcn.textContent=s.name;const hct=document.getElementById('hero-card-tag');if(hct&&s.city)hct.textContent='Studio Onglerie · '+s.city;const ey=document.querySelector('.hero-eyebrow');if(ey&&s.city)ey.innerHTML=`<span style="width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block;animation:blink 2s infinite"></span>Studio ouvert à ${s.city}`;setTxt('d-tagline-hero',s.name?`Pose gel · Nail art · Manucure${s.city?' à '+s.city:''}`:'Pose gel · Nail art créatif · Manucure spa');setTxt('d-about',s.about||'Bienvenue dans notre studio onglerie professionnel. Spécialisées dans les soins naturels et le nail art créatif, nous vous accueillons dans un cadre élégant pour sublimer vos ongles.');setTxt('d-address',s.address||'');setTxt('d-city-zip',[s.zip,s.city].filter(Boolean).join(' '));if(s.phone){setLink('d-phone','tel:'+s.phone.replace(/\s/g,''),s.phone);show('contact-phone-row');}else hide('contact-phone-row');if(s.email){setLink('d-email','mailto:'+s.email,s.email);show('contact-email-row');}else hide('contact-email-row');if(s.instagram){setTxt('d-instagram',s.instagram);show('contact-insta-row');}else hide('contact-insta-row');setTxt('modal-sub-txt',s.name?s.name+(s.city?' · '+s.city:''):'Choisissez votre prestation');if(s.name){document.title=s.name+' — Pose Gel · Nail Art · Manucure';}}
+function setTxt(id,v){const e=document.getElementById(id);if(e)e.textContent=v||'';}
+function setLink(id,href,txt){const e=document.getElementById(id);if(e){e.href=href;e.textContent=txt;}}
+function show(id){const e=document.getElementById(id);if(e)e.style.display='';}
+function hide(id){const e=document.getElementById(id);if(e)e.style.display='none';}
+function loadAvatar(d){
+  const img=document.getElementById('hero-av-img');
+  const ph=document.getElementById('hero-av-placeholder');
+  const bwl=document.getElementById('bw-logo-img');
+  const bwph=document.getElementById('bw-logo-placeholder');
+  if(d.avatar && d.avatar.length>50){
+    if(img){img.src=d.avatar;img.style.display='block';}
+    if(ph)ph.style.display='none';
+    if(bwl){bwl.src=d.avatar;bwl.style.display='block';}
+    if(bwph)bwph.style.display='none';
+  } else {
+    if(img){img.src='';img.style.display='none';}
+    if(ph)ph.style.display='flex';
+    if(bwl){bwl.src='';bwl.style.display='none';}
+    if(bwph)bwph.style.display='flex';
+  }
+}
+function changeAvatar(input){if(!input.files||!input.files[0])return;compress(input.files[0],400,0.85,src=>{const d=db();d.avatar=src;dbSave(d);loadAvatar(d);});}
+function compress(file,maxPx,quality,cb){const reader=new FileReader();reader.onload=e=>{const img=new Image();img.onload=()=>{let{width:w,height:h}=img;if(w>maxPx||h>maxPx){if(w>h){h=Math.round(h*maxPx/w);w=maxPx;}else{w=Math.round(w*maxPx/h);h=maxPx;}}const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);cb(c.toDataURL('image/jpeg',quality));};img.src=e.target.result;};reader.readAsDataURL(file);}
+function handleServicePhoto(input,previewId,dataId){if(!input.files||!input.files[0])return;compress(input.files[0],300,0.8,src=>{document.getElementById(previewId).src=src;const hidden=document.getElementById(dataId);if(hidden)hidden.value=src;const urlInp=document.getElementById('as-img-url');if(urlInp)urlInp.value='';});}
+function renderServices(d){const el=document.getElementById('services-list');if(!el)return;if(!d.services.length){el.innerHTML='<p style="font-size:13px;color:var(--txt-lt);text-align:center;padding:20px 0">Ajoutez vos services depuis Admin → Services</p>';return;}const bycat={};d.services.forEach(s=>{(bycat[s.cat]=bycat[s.cat]||[]).push(s);});el.innerHTML='';Object.keys(bycat).forEach(cat=>{el.innerHTML+=`<div class="svc-cat">${cat}</div>`;bycat[cat].forEach(s=>{const thumb=s.img||'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=120&h=120&fit=crop';el.innerHTML+=`<div class="svc-row" onclick="openModal()"><div class="svc-thumb-wrap"><img class="svc-thumb" src="${thumb}" alt="${s.name}" loading="lazy"><div class="svc-thumb-overlay"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></div></div><div class="svc-info"><div class="svc-n">${s.name}</div><div class="svc-d">${s.desc||''}</div></div>${s.dur?`<span class="svc-dur">${s.dur}</span>`:''}<span class="svc-price">${s.price}<sub>€</sub></span><button class="svc-add" onclick="event.stopPropagation();openModal()">+</button></div>`;});});}
+function fillSelects(d){['w-service','f-service'].forEach(id=>{const el=document.getElementById(id);if(!el)return;el.innerHTML='<option value="">— Choisir une prestation —</option>';d.services.forEach(s=>{el.innerHTML+=`<option value="${s.id}">${s.name} — ${s.price}€${s.dur?' ('+s.dur+')':''}</option>`;});});}
+function renderHours(d){const today=new Date().toLocaleDateString('fr-FR',{weekday:'long'});const todayCap=today[0].toUpperCase()+today.slice(1);const el=document.getElementById('hours-display');if(!el)return;el.innerHTML='';Object.keys(d.hours).forEach(day=>{const h=d.hours[day];const isToday=day===todayCap;el.innerHTML+=`<div class="h-row"><span class="h-day${isToday?' today':''}">${day}${isToday&&h.open?'<span class="badge-open">Ouvert</span>':''}</span>${h.open?`<span class="h-time">${h.from.replace(':','h')} – ${h.to.replace(':','h')}</span>`:'<span class="h-closed">Fermé</span>'}</div>`;});}
+function renderGallery(d){const photos=(d||db()).gallery||[];const gc=document.getElementById('gallery-container');const counter=document.getElementById('gallery-counter');if(!gc)return;if(!photos.length){if(counter)counter.textContent='';return;}if(counter)counter.textContent=photos.length+' photo'+(photos.length>1?'s':'');gc.innerHTML='<div class="gallery-grid">'+photos.map(p=>`<div class="g-cell"><img src="${p.src}" alt="${p.label||'Photo'}" loading="lazy"><div class="g-over"><span class="g-lbl">${p.label||''}</span></div></div>`).join('')+'</div>';}
+function handleGalleryUpload(files){if(!files||!files.length)return;const bar=document.getElementById('upload-bar');const fill=document.getElementById('upload-bar-fill');const msg=document.getElementById('photo-msg');bar.style.display='block';let done=0;const total=files.length;const d=db();if(!d.gallery)d.gallery=[];Array.from(files).forEach(file=>{if(file.size>8*1024*1024){alert('"'+file.name+'" est trop grande (max 8 Mo).');done++;return;}compress(file,1200,0.82,src=>{d.gallery.push({id:Date.now()+Math.random(),src,label:file.name.replace(/\.[^.]+$/,'')});done++;fill.style.width=Math.round(done/total*100)+'%';if(done===total){dbSave(d);renderGallery(d);renderAdminPhotos();bar.style.display='none';fill.style.width='0%';msg.style.display='block';msg.textContent=total+' photo'+(total>1?'s':'')+(total>1?' ajoutées':' ajoutée')+' !';setTimeout(()=>msg.style.display='none',3000);document.querySelector('#photo-drop input[type=file]').value='';}});});}
+function deleteGalleryPhoto(id){const d=db();d.gallery=d.gallery.filter(p=>p.id!=id);dbSave(d);renderGallery(d);renderAdminPhotos();}
+function clearGallery(){if(!confirm('Supprimer toutes les photos ?'))return;const d=db();d.gallery=[];dbSave(d);renderGallery(d);renderAdminPhotos();}
+function updatePhotoLabel(id,label){const d=db();const p=d.gallery.find(p=>p.id==id);if(p){p.label=label;dbSave(d);}}
+function renderAdminPhotos(){const d=db();const grid=document.getElementById('photo-grid-admin');if(!grid)return;const photos=d.gallery||[];if(!photos.length){grid.innerHTML='<p style="font-size:13px;color:var(--txt-lt);grid-column:1/-1">Aucune photo uploadée — photos par défaut affichées.</p>';return;}grid.innerHTML='';photos.forEach(p=>{const div=document.createElement('div');div.className='photo-adm-item';div.innerHTML=`<img src="${p.src}" alt="${p.label||''}" loading="lazy"><button class="photo-adm-del" onclick="deleteGalleryPhoto('${p.id}')">✕</button><div class="photo-adm-lbl-wrap"><input class="photo-adm-lbl" value="${p.label||''}" onchange="updatePhotoLabel('${p.id}',this.value)" placeholder="Nom..."></div>`;grid.appendChild(div);});}
+function renderMap(d){const el=document.getElementById('map-container');if(!el)return;const url=d.salon.maps||CONFIG.googleMapsUrl;if(url){el.innerHTML=`<div class="map-wrap"><iframe src="${url}" allowfullscreen loading="lazy"></iframe></div>`;}else{const addr=d.salon.address||'Adresse à configurer dans Admin → Salon';el.innerHTML=`<div class="map-placeholder"><img class="map-ph-img" src="https://images.unsplash.com/photo-1526948128573-703ee1aeb6fa?w=112&h=112&fit=crop" alt="" loading="lazy"><p class="map-ph-txt">${addr}</p><p class="map-ph-sub">Ajoutez l'iframe Google Maps dans Admin → Salon</p></div>`;}}
+function openGoogleMaps(){const d=db();const q=[d.salon.address,d.salon.zip,d.salon.city].filter(Boolean).join(', ');window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q),'_blank');}
+function setupWA(d){const num=d.salon.wa||CONFIG.whatsappNumber;if(!num)return;const href='https://wa.me/'+num+'?text='+encodeURIComponent(CONFIG.whatsappMsg);const fb=document.getElementById('btn-wa');if(fb)fb.href=href;const cl=document.getElementById('d-wa');if(cl)cl.href=href;}
+function initEJ(d){const pk=d.emailjs?.pk||CONFIG.emailjs.publicKey;if(pk){try{emailjs.init(pk);}catch(e){}}}
+function buildDates(){const g=document.getElementById('w-dates');if(!g)return;g.innerHTML='';const days=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];const today=new Date();let added=0,i=1;while(added<5&&i<14){const dt=new Date(today);dt.setDate(today.getDate()+i++);if(dt.getDay()===0)continue;const btn=document.createElement('button');btn.className='d-btn'+(added===0?' active':'');btn.innerHTML=`<div class="d-name">${days[dt.getDay()]}</div><div class="d-num">${dt.getDate()}</div><div class="d-slots">${Math.floor(Math.random()*5+2)} places</div>`;btn.onclick=()=>{document.querySelectorAll('.d-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');};g.appendChild(btn);added++;}}
+function pickTime(btn){document.querySelectorAll('.t-slot').forEach(s=>s.classList.remove('active'));btn.classList.add('active');}
+window.addEventListener('scroll',()=>{document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>40);},{passive:true});
+function toggleMenu(){const h=document.getElementById('hamburger');const m=document.getElementById('mobile-menu');h.classList.toggle('open');m.classList.toggle('open');}
+function closeMenu(){document.getElementById('hamburger').classList.remove('open');document.getElementById('mobile-menu').classList.remove('open');}
+document.addEventListener('click',e=>{const m=document.getElementById('mobile-menu');const h=document.getElementById('hamburger');if(m.classList.contains('open')&&!m.contains(e.target)&&!h.contains(e.target))closeMenu();});
+function openModal(){document.getElementById('modal-overlay').classList.add('open');document.body.style.overflow='hidden';const t=new Date();t.setDate(t.getDate()+1);const iso=t.toISOString().split('T')[0];const di=document.getElementById('f-date');if(di){di.value=iso;di.min=iso;}goStep(1);}
+function closeModal(){document.getElementById('modal-overlay').classList.remove('open');document.body.style.overflow='';}
+function goStep(n){['ms1','ms2','ms3','ms-ok'].forEach(id=>document.getElementById(id)?.classList.remove('active'));if(n==='ok'){document.getElementById('ms-ok').classList.add('active');[1,2,3].forEach(i=>document.getElementById('sb'+i)?.classList.add('done'));return;}document.getElementById('ms'+n)?.classList.add('active');[1,2,3].forEach(i=>document.getElementById('sb'+i)?.classList.toggle('done',i<n));if(n===3)buildRecap();}
+function buildRecap(){const sEl=document.getElementById('f-service');const sTxt=sEl?.options[sEl.selectedIndex]?.text||'—';const dateVal=document.getElementById('f-date')?.value||'';const dateStr=dateVal?new Date(dateVal+'T12:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'—';const sId=parseInt(sEl?.value);const sObj=db().services.find(s=>s.id===sId);document.getElementById('recap-box').innerHTML=`<div class="recap-row"><span class="recap-k">Client</span><span class="recap-v">${document.getElementById('f-prenom')?.value||''} ${document.getElementById('f-nom')?.value||''}</span></div><div class="recap-row"><span class="recap-k">Tél</span><span class="recap-v">${document.getElementById('f-tel')?.value||'—'}</span></div><div class="recap-row"><span class="recap-k">Prestation</span><span class="recap-v">${sTxt}</span></div><div class="recap-row"><span class="recap-k">Date</span><span class="recap-v">${dateStr}</span></div><div class="recap-row"><span class="recap-k">Heure</span><span class="recap-v">${document.getElementById('f-time')?.value||'—'}</span></div>${sObj?`<div class="recap-row"><span class="recap-k">Prix</span><span class="recap-v recap-price">${sObj.price} €</span></div>`:''}`;}
+async function submitBooking(){const btn=document.getElementById('btn-confirm');btn.disabled=true;btn.textContent='Envoi...';const sEl=document.getElementById('f-service');const d=db();const sId=parseInt(sEl?.value);const sObj=d.services.find(s=>s.id===sId);const rdv={id:Date.now(),prenom:document.getElementById('f-prenom')?.value||'',nom:document.getElementById('f-nom')?.value||'',tel:document.getElementById('f-tel')?.value||'',email:document.getElementById('f-email')?.value||'',service:sEl?.options[sEl.selectedIndex]?.text||'',price:sObj?.price||'',date:document.getElementById('f-date')?.value||'',time:document.getElementById('f-time')?.value||'',note:document.getElementById('f-note')?.value||'',createdAt:new Date().toISOString()};d.bookings.push(rdv);dbSave(d);const pk=d.emailjs?.pk||CONFIG.emailjs.publicKey;const sid=d.emailjs?.sid||CONFIG.emailjs.serviceId;const tid=d.emailjs?.tid||CONFIG.emailjs.templateId;if(pk){try{await emailjs.send(sid,tid,{salon_name:d.salon.name,client_name:rdv.prenom+' '+rdv.nom,client_phone:rdv.tel,client_email:rdv.email,service:rdv.service,rdv_date:rdv.date,rdv_time:rdv.time,message:rdv.note||'—'});}catch(e){console.warn('EmailJS:',e);}}btn.disabled=false;btn.textContent='Confirmer';goStep('ok');}
+function openAdmin(){document.getElementById('admin-overlay').classList.add('open');document.body.style.overflow='hidden';document.getElementById('al-pw').value='';document.getElementById('al-err').style.display='none';}
+function closeAdmin(){document.getElementById('admin-overlay').classList.remove('open');document.body.style.overflow='';}
+function loginAdmin(){const pw=document.getElementById('al-pw').value;const d=db();if(pw===(d.adminPw||CONFIG.adminPassword)){document.getElementById('admin-login').style.display='none';const ac=document.getElementById('admin-content');ac.style.display='flex';loadAdminForms();renderAdminSvcs();renderHoursAdmin();renderRdvList();renderAdminPhotos();}else{const e=document.getElementById('al-err');e.style.display='block';setTimeout(()=>e.style.display='none',3000);}}
+function switchTab(name,btn){document.querySelectorAll('.admin-tab').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.atab').forEach(c=>c.classList.remove('active'));btn.classList.add('active');document.getElementById('atab-'+name)?.classList.add('active');}
+function loadAdminForms(){const d=db();const s=d.salon;const ej=d.emailjs||{};[['i-name',s.name],['i-phone',s.phone],['i-address',s.address],['i-city',s.city],['i-zip',s.zip],['i-email',s.email],['i-instagram',s.instagram],['i-wa',s.wa],['i-about',s.about],['i-maps',s.maps],['ej-pk',ej.pk],['ej-sid',ej.sid],['ej-tid',ej.tid]].forEach(([id,val])=>{const el=document.getElementById(id);if(el&&val)el.value=val;});}
+function addService(){const name=(document.getElementById('as-name')?.value||'').trim();const price=parseFloat(document.getElementById('as-price')?.value);if(!name||isNaN(price)){alert('Nom et prix obligatoires.');return;}const imgData=document.getElementById('as-img-data')?.value;const imgUrl=document.getElementById('as-img-url')?.value.trim();const img=imgData||imgUrl||'https://images.unsplash.com/photo-1604654894610-df63bc536371?w=120&h=120&fit=crop';const d=db();d.services.push({id:Date.now(),cat:(document.getElementById('as-cat')?.value||'Autre').trim(),name,price,dur:(document.getElementById('as-dur')?.value||'').trim(),desc:(document.getElementById('as-desc')?.value||'').trim(),img});dbSave(d);['as-name','as-cat','as-price','as-dur','as-desc','as-img-url','as-img-data'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});document.getElementById('as-img-preview').src='https://images.unsplash.com/photo-1604654894610-df63bc536371?w=120&h=120&fit=crop';renderAdminSvcs();renderServices(d);fillSelects(d);flashOk('as-ok');}
+function deleteService(id){if(!confirm('Supprimer ce service ?'))return;const d=db();d.services=d.services.filter(s=>s.id!==id);dbSave(d);renderAdminSvcs();renderServices(d);fillSelects(d);}
+function renderAdminSvcs(){const d=db();const el=document.getElementById('admin-svc-list');if(!el)return;if(!d.services.length){el.innerHTML='<p style="font-size:13px;color:var(--txt-lt)">Aucun service — ajoutez-en ci-dessus.</p>';return;}el.innerHTML='';d.services.forEach(s=>{const div=document.createElement('div');div.className='asvc-item';div.innerHTML=`<img class="asvc-thumb" src="${s.img||''}" alt="${s.name}" loading="lazy"><div class="asvc-info"><div class="asvc-name">${s.name}</div><div class="asvc-meta">${s.cat}${s.dur?' · '+s.dur:''}</div></div><div class="asvc-price">${s.price}€</div><button class="btn-del" onclick="deleteService(${s.id})">Supprimer</button>`;el.appendChild(div);});}
+function saveSalon(){const d=db();d.salon={name:document.getElementById('i-name')?.value||'',phone:document.getElementById('i-phone')?.value||'',address:document.getElementById('i-address')?.value||'',city:document.getElementById('i-city')?.value||'',zip:document.getElementById('i-zip')?.value||'',email:document.getElementById('i-email')?.value||'',instagram:document.getElementById('i-instagram')?.value||'',wa:document.getElementById('i-wa')?.value||'',about:document.getElementById('i-about')?.value||'',maps:document.getElementById('i-maps')?.value||''};d.emailjs={pk:document.getElementById('ej-pk')?.value||'',sid:document.getElementById('ej-sid')?.value||'',tid:document.getElementById('ej-tid')?.value||''};dbSave(d);applyInfo(d);renderMap(d);setupWA(d);initEJ(d);flashOk('i-ok');}
+function renderHoursAdmin(){const d=db();const el=document.getElementById('hours-admin');if(!el)return;el.innerHTML='';Object.keys(d.hours).forEach(day=>{const h=d.hours[day];const row=document.createElement('div');row.className='ah-row';row.innerHTML=`<input type="checkbox" class="ah-chk" id="hc-${day}" ${h.open?'checked':''}><label class="ah-day" for="hc-${day}">${day}</label><input type="time" class="ah-time" id="hf-${day}" value="${h.from}"><span class="ah-sep">à</span><input type="time" class="ah-time" id="ht-${day}" value="${h.to}"><span class="ah-status" id="hs-${day}" style="color:${h.open?'#4caf50':'#f44336'}">${h.open?'✓ Ouvert':'✗ Fermé'}</span>`;el.appendChild(row);row.querySelector('#hc-'+day).addEventListener('change',function(){const st=document.getElementById('hs-'+day);st.textContent=this.checked?'✓ Ouvert':'✗ Fermé';st.style.color=this.checked?'#4caf50':'#f44336';});});}
+function saveHours(){const d=db();Object.keys(d.hours).forEach(day=>{d.hours[day]={open:document.getElementById('hc-'+day)?.checked||false,from:document.getElementById('hf-'+day)?.value||'09:00',to:document.getElementById('ht-'+day)?.value||'19:00'};});dbSave(d);renderHours(d);flashOk('h-ok');}
+function renderRdvList(){const d=db();const search=(document.getElementById('rdv-search')?.value||'').toLowerCase();const el=document.getElementById('rdv-list');const badge=document.getElementById('rdv-badge');if(!el)return;if(badge)badge.textContent='('+d.bookings.length+')';const list=[...d.bookings].reverse().filter(b=>{if(!search)return true;return[b.prenom,b.nom,b.tel,b.service].join(' ').toLowerCase().includes(search);});if(!list.length){el.innerHTML=`<div class="rdv-empty"><img class="rdv-empty-img" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?w=128&h=128&fit=crop&crop=top" alt="" style="filter:grayscale(1) brightness(.4)"><p style="font-size:15px;font-weight:600;margin-bottom:5px;color:var(--txt-md)">${search?'Aucun résultat':'Aucune réservation'}</p><p style="font-size:13px">${search?'Essayez un autre terme.':'Les réservations apparaîtront ici.'}</p></div>`;return;}el.innerHTML='';list.forEach(b=>{const dateStr=b.date?new Date(b.date+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}):'—';const card=document.createElement('div');card.className='rdv-card';card.innerHTML=`<div class="rdv-head"><div><div class="rdv-client">${b.prenom} ${b.nom}</div><span class="rdv-badge">${b.service||'—'}</span></div><div class="rdv-date">${dateStr} · ${b.time||'—'}</div></div><div class="rdv-det">Tél : ${b.tel||'—'} · Email : ${b.email||'—'}${b.note?'<br>Note : '+b.note:''}<br><small>Reçu : ${new Date(b.createdAt).toLocaleString('fr-FR')}</small></div><button class="btn-del-rdv" onclick="deleteRdv(${b.id})">Supprimer</button>`;el.appendChild(card);});}
+function deleteRdv(id){if(!confirm('Supprimer ce rendez-vous ?'))return;const d=db();d.bookings=d.bookings.filter(b=>b.id!==id);dbSave(d);renderRdvList();}
+function exportCSV(){const d=db();if(!d.bookings.length){alert('Aucune réservation à exporter.');return;}const headers=['ID','Prénom','Nom','Téléphone','Email','Prestation','Prix (€)','Date','Heure','Message','Reçu le'];const rows=d.bookings.map(b=>[b.id,b.prenom||'',b.nom||'',b.tel||'',b.email||'',b.service||'',b.price||'',b.date||'',b.time||'',(b.note||'').replace(/"/g,'""'),new Date(b.createdAt).toLocaleString('fr-FR')]);const csv=[headers,...rows].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n');const blob=new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='reservations-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);}
+function flashOk(id){const el=document.getElementById(id);if(!el)return;el.style.display='block';setTimeout(()=>el.style.display='none',3000);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('modal-overlay').classList.contains('open'))closeModal();if(document.getElementById('admin-overlay').classList.contains('open'))closeAdmin();}});
+document.querySelectorAll('.reveal').forEach(el=>{new IntersectionObserver((entries)=>{if(entries[0].isIntersecting){entries[0].target.classList.add('visible');}},{threshold:.06}).observe(el);});
+/* Afficher la carte salon desktop */
+if(window.innerWidth>860)document.getElementById('hero-salon-card').style.display='block';
+window.addEventListener('resize',()=>{const sc=document.getElementById('hero-salon-card');if(sc)sc.style.display=window.innerWidth>860?'block':'none';});
+init();
+</script>
+</body>
+</html>
